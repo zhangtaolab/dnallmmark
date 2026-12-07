@@ -35,8 +35,7 @@ map -> join -> aggregate -> emit:
 
 1. map      metric keys through the single mapping table
             (``SUITE_CANONICAL`` / ``CANONICAL_TO_EXPORT`` / ``PIPELINE_KEYS``
-            / ``UNMAPPED`` — the IN-03 single owner; key-parity tested in
-            both directions in ``tests/test_export_runs.py``);
+            / ``UNMAPPED`` — the single owner of the key mapping);
 2. join     the 8-key datasetBlock (Category -> species with Multiple
             resolved to the majority arena BEFORE emission, so the raw
             "Multiple" value can never reach output) and the 11-key
@@ -76,11 +75,10 @@ package ``__init__`` pulls torch, which would break the CPU-only torch-free
 dev discipline (CONTEXT exporter-Q1). Revisit when the suite offers a
 torch-free import path.
 
-Dependency provenance (D-15, 2026-10-10): ``scipy>=1.15.2`` (this module's
-t-interval) and ``evaluate`` (HuggingFace — the metrics-layer cross-validation
-dependency exercised by ``tests/test_export_runs.py``) joined the ``[data]``
-group in the SAME dependency commit. The suite's metric implementations stay
-authoritative for reported numbers; evaluate is the verification layer.
+Dependency provenance: ``scipy>=1.15.2`` (this module's t-interval) and
+``pyyaml`` (the ``finetune_config.yaml`` read) are declared in the ``[data]``
+group. The suite's metric implementations stay authoritative for reported
+numbers.
 
 Concurrency: single-writer assumption — this is an offline maintainer tool;
 two concurrent exports over the same output directory are out of contract
@@ -100,7 +98,6 @@ deliberate CWD-convention break; NOT run from ``dnallm-mark/data/``)::
 See also:
     - ``script/summarize_comparison.py`` — downstream aggregation; 04-05
       deletes its METRIC_KEY_MAP mirror in favor of this table (IN-03).
-    - ``script/freeze_snapshot.py`` — the tar + SHA256 snapshot primitive.
     - ``pipeline/run_sweep.py`` — the run_record.json producer.
 """
 
@@ -124,12 +121,11 @@ from scipy import stats
 # Source: dnallm/finetune/sweep.py at suite revision 483a35c
 # (git show 483a35c:dnallm/finetune/sweep.py, read-only checkout at
 # /home/forrest/Github/DNALLM). Copied 2026-10-10. Behavioral edits are
-# forbidden in this section: tests/test_vendored_stats.py pins this copy to
-# the suite semantics (n-guards at 2/3/9/10, t-interval values recomputed
-# from scipy.stats.t, bootstrap determinism, ValueError cases — threat
-# T-04-03). Only the imports (np / stats / Sequence / Any) live in this
-# module's header above; the constants and the function below are
-# character-for-character identical to the source.
+# forbidden in this section: the copy must keep the suite semantics
+# (n-guards at 2/3/9/10, t-interval values recomputed from scipy.stats.t,
+# bootstrap determinism, ValueError cases). Only the imports (np / stats /
+# Sequence / Any) live in this module's header above; the constants and the
+# function below are character-for-character identical to the source.
 # =====================================================================
 
 # Valid values for the small-n CI policy (mirrors SweepConfig.small_n_ci's
@@ -282,9 +278,8 @@ _ALIAS_TO_CANONICAL: dict[str, str] = {
     for alias in aliases
 }
 
-# Canonical -> export metricBlock slot. The legacy producer's hardcoded
-# semantics (pipeline/dnallmmark_pipeline.py:1273-1285), formalized as the
-# single mapping table.
+# Canonical -> export metricBlock slot. The removed legacy producer's hardcoded
+# semantics, formalized as the single mapping table.
 CANONICAL_TO_EXPORT: dict[str, str] = {
     "accuracy": "accuracy",
     "precision": "precision",
@@ -317,7 +312,7 @@ PIPELINE_KEYS: dict[str, str] = {
 }
 
 # The 14-key metricBlock surface — equals schemas/task_performance.json's
-# metricBlock required set (pinned by tests/test_export_runs.py).
+# metricBlock required set.
 EXPORT_METRIC_KEYS = frozenset(CANONICAL_TO_EXPORT.values()) | frozenset(PIPELINE_KEYS.values())
 
 # Multiple-Category rows classify into their majority-species arena before
@@ -327,9 +322,8 @@ EXPORT_METRIC_KEYS = frozenset(CANONICAL_TO_EXPORT.values()) | frozenset(PIPELIN
 # (04-01); the two constants are pinned equal by test.
 MAJORITY_ARENA = {"Multiple": "Animals"}
 
-# The 11 model-card keys every unified registry entry carries
-# (== tests/test_registry_unification.py CARD_KEYS; 62/62 complete since
-# the 04-04 fills). A missing key aborts — never a partial card.
+# The 11 model-card keys every unified registry entry carries (62/62 complete
+# in pipeline/models_info.json). A missing key aborts — never a partial card.
 CARD_KEYS = frozenset({
     "architecture", "context_len (bp)", "huggingface", "mean_token_len",
     "modelscope", "name", "series", "size (M)", "species", "tokenizer",
@@ -699,8 +693,8 @@ def _load_json(path: Path) -> dict[str, Any]:
 def _load_finetune_config(path: Path) -> dict[str, Any]:
     """The ``finetune`` block of the config YAML (the D-12 join source).
 
-    PyYAML is not a direct dependency of this repo: it arrives transitively
-    via evaluate -> huggingface-hub (D-15). A missing block aborts loudly.
+    Requires PyYAML, declared in the ``[data]`` group. A missing block
+    aborts loudly.
     """
     with path.open("r", encoding="utf-8") as fh:
         doc = yaml.safe_load(fh) or {}

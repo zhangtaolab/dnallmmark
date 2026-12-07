@@ -5,12 +5,8 @@ Drive the model x task x seed fine-tuning sweep matrix (F2 / REV-02).
 invocation. This driver enumerates the full matrix from the unified JSON
 registries and, per cell, launches one ``run_finetune.py`` subprocess,
 then aggregates per-run records, a sweep manifest, and a failure manifest.
-Per the 2026-10-09 maintainer directive (D-05), this phase implements and
-unit-tests the runner WITHOUT a single model run: real mode is exercised
-exclusively through the injectable executor seam in ``tests/test_sweep.py``
-(the fake executor), and ``--dry-run`` is the only other sanctioned
-execution — this driver must NEVER launch run_finetune.py for real this
-phase.
+``--dry-run`` enumerates the matrix and writes only the manifest, launching
+nothing — use it to validate a registry change without a GPU.
 
 Output layout (seed-isolated, G1/REV-02)::
 
@@ -207,7 +203,6 @@ See also:
     ``pipeline/run_finetune.py`` — the per-cell training entry point
     (its outdir construction carries the same seed_{seed} segment this
     driver's layout contract relies on).
-    ``tests/test_sweep.py`` — the dry-run / fake-executor contract tests.
 """
 
 import argparse

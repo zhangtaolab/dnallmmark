@@ -555,11 +555,10 @@ def init_layer(module):
 
 def determine_batch_size(max_length, batch_size):
     # LENGTH-TIER BATCH ROUNDING (WR-04, legacy parity)
-    # Ported verbatim from the deprecated pipeline's tier table
-    # (pipeline/dnallmmark_pipeline.py:791-811, read-only behavioral
-    # reference): the resolved sequence length puts an initial cap on the
-    # configured batch size. The VRAM estimators below may reduce further
-    # but never raise past this cap.
+    # Ported verbatim from the removed legacy pipeline's tier table: the
+    # resolved sequence length puts an initial cap on the configured batch
+    # size. The VRAM estimators below may reduce further but never raise past
+    # this cap.
     if max_length <= 512:
         dynamic_batch_size = batch_size
     elif max_length <= 1024:
@@ -913,9 +912,8 @@ if __name__ == "__main__":
     # ("ACGTNacgtn|"). CURRENT unified-registry name forms — the legacy
     # entries prokbert-mini-c / prokbert-mini-long / MutBERT were dropped
     # at the D-10 unification and PlantCAD2-Large-l48-d1536 was renamed to
-    # PlantCAD2-Large; the parity contract test in
-    # tests/test_run_finetune_contracts.py pins this mapping (a blind
-    # verbatim legacy copy FAILS that test, it does not resurrect names).
+    # PlantCAD2-Large; a blind verbatim legacy copy would resurrect names
+    # that no longer exist in the registry.
     models_no_char_n = deeplearning_models + [
         "PlantCAD2-Small-l24-d0768",
         "PlantCAD2-Medium-l48-d1024",
@@ -1002,9 +1000,9 @@ if __name__ == "__main__":
             _error_log_path = (
                 f"./logs/{model_name}{_log_tag}_error_log_rank{_world_rank}.txt"
             )
-        # Line-buffered: RUNBOOK monitoring greps the canonical file live,
-        # but default block buffering kept a logged failure invisible for
-        # the whole multi-day process (only flushed at exit/8KB).
+        # Line-buffered: the README's monitoring commands grep the canonical
+        # file live, but default block buffering kept a logged failure
+        # invisible for the whole multi-day process (only flushed at exit/8KB).
         with open(_error_log_path, "w", buffering=1) as error_log:
 
             # Config-variant reload (SC-6 lanes, 06-05): --config-variant
@@ -1645,7 +1643,13 @@ if __name__ == "__main__":
                         trainer.trainer.args.save_safetensors = False
                     local_rank = int(os.environ.get("LOCAL_RANK", "0"))
                     metrics = trainer.train()
-                    if local_rank == 0:
+                    # --peft_dry_run performs NO training, so there are no
+                    # checkpoints, no metrics to record and nothing to
+                    # evaluate. Skipping this whole block is what keeps the
+                    # dry run from writing a trainer_state.json completion
+                    # marker — a later real run would resume-skip the cell as
+                    # "already done" and never train it.
+                    if local_rank == 0 and not peft_dry_run:
                         checkpoints = glob(outdir + "checkpoint-*")
                         all_steps = [int(ckpt.split("-")[-1]) for ckpt in checkpoints]
                         last_step = max(all_steps)
@@ -1721,9 +1725,10 @@ if __name__ == "__main__":
                             json.dump(metrics, f, indent=4)
                         shutil.copy(outdir + f"checkpoint-{last_step}/trainer_state.json", outdir)
                     # trainer.evaluate()
-                    test_results = trainer.evaluate("test")
-                    with open(outdir + "test_metrics.json", "w") as f:
-                        json.dump(test_results, f, indent=4)
+                    if not peft_dry_run:
+                        test_results = trainer.evaluate("test")
+                        with open(outdir + "test_metrics.json", "w") as f:
+                            json.dump(test_results, f, indent=4)
                 # Blind except is the designed isolation (D-08 sanctioned):
                 # a dataset-train failure logs and CONTINUEs to the next
                 # dataset; narrowing the exception type risks aborting a

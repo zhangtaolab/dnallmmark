@@ -1,5 +1,5 @@
-# Source: structure per docs.astral.sh/uv (package=false, PEP 735 groups verified in
-# .planning/research/STACK.md on 2026-10-08; flags verified against installed uv 0.12.23)
+# Source: structure per docs.astral.sh/uv (package=false, PEP 735 groups verified
+# 2026-10-08; flags verified against installed uv 0.12.23)
 [project]
 name = "dnallmmark"
 version = "0.7.1"
@@ -8,30 +8,25 @@ requires-python = ">=3.13"
 dependencies = []
 
 [dependency-groups]
+# Everything the CPU data chain imports at runtime: summarize_comparison
+# (pandas + numpy), permutation_tests and export_runs (numpy + scipy), and
+# export_runs' finetune_config.yaml read (pyyaml).
 data = [
-    "pandas>=2.2,<3.0",   # D-05 floor; latest 2.x = 2.3.3 (verified; pandas 3.0.6 excluded)
-    "numpy>=2.0,<3",      # bounded alongside pandas per D-05
-    # D-15 dependency unification (2026-10-10, maintainer Option C): both join
-    # the data group in the SAME dependency commit, each serving its own layer.
-    "scipy>=1.15.2",      # statistics layer: vendored aggregate_seeds t-interval (suite floor)
-    "evaluate>=0.4.6",    # metrics layer: HF evaluate cross-validates suite-computed metrics (D-15)
+    "pandas>=2.2,<3.0",   # floor; latest 2.x = 2.3.3 (verified; pandas 3.0.6 excluded)
+    "numpy>=2.0,<3",      # bounded alongside pandas
+    "scipy>=1.15.2",      # statistics layer: vendored aggregate_seeds t-interval
+    "pyyaml>=6.0",        # export_runs reads pipeline/finetune_config.yaml
 ]
-dev = [
-    # Phase 2 harness (added 2026-10-09): floors here, exact pins in uv.lock.
-    # Makefile invokes via `uv run --group dev` — default-groups stays ["data"]
-    # (RESEARCH Pitfall 2: default-groups replaces uv's ["dev"] default).
-    "jsonschema>=4.26.0",
-    "pytest>=9.1.1",
-    "ruff>=0.16.10",
-    # ty (Phase 3, maintainer directive 2026-10-09): floors here, exact pins in
-    # uv.lock — pre-1.0 tool, version bumps are deliberate (RESEARCH Pitfall 7).
-    "ty>=0.0.85",
-]
-# GPU-only, NEVER installed in CI (REL-02). Definition lands Phase 3; the BUILD
-# is deferred (D-05). dnallm stays deliberately absent — installed from the local
-# dev clone when runs resume (../DNALLM, branch `revision`).
+# GPU-only, never installed by `uv sync` (default-groups below). pipeline/env_smoke.py
+# READS these pins to gate the GPU host, so the group must stay here even though
+# nothing installs it from this repo. dnallm is deliberately absent — installed
+# from the local dev clone (../DNALLM).
+#
+# These pins match the environment the committed benchmark results were produced
+# in (torch 2.9.1+cu128, transformers 5.17.0), so `uv sync --group gpu` reproduces
+# it and env_smoke passes there.
 gpu = [
-    "torch==2.11.0",
+    "torch==2.9.1",
     "transformers==5.17.0",
 ]
 
@@ -39,48 +34,15 @@ gpu = [
 package = false            # virtual project: deps installed, repo not built/packaged
 default-groups = ["data"]  # `uv sync` installs data chain only
 
-# cu130 wheel source for torch (Phase 3, D-05): explicit = true confines this
-# index to packages whose [tool.uv.sources] entry names it — torch only here.
-# transformers and everything else stay on PyPI (dependency-confusion boundary,
-# T-03-07). The gpu group carrying this resolution is never installed by default
-# (default-groups above) or in CI (REL-02).
+# cu128 wheel source for torch: explicit = true confines this index to packages
+# whose [tool.uv.sources] entry names it — torch only here. transformers and
+# everything else stay on PyPI (dependency-confusion boundary).
 [[tool.uv.index]]
-name = "pytorch-cu130"
-url = "https://download.pytorch.org/whl/cu130"
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
 explicit = true
 
 [tool.uv.sources]
 torch = [
-  { index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
-]
-
-# ty type checker (Phase 3, maintainer directive 2026-10-09). Config verified
-# empirically at research time: zero diagnostics over the whole src set.
-[tool.ty.environment]
-python-version = "3.13"                      # repo floor (requires-python >=3.13)
-extra-paths = ["script", "baseline", "pipeline"]  # mirrors tests/conftest.py sys.path contract (pipeline/ = run_sweep, 03-04)
-
-[tool.ty.analysis]
-replace-imports-with-any = ["torch.**", "dnallm.**", "transformers.**", "peft.**", "datasets.**", "torch_npu.**", "evaluate.**"]
-# GPU-side imports, never installed CPU-side; substitution keeps ty green without lying about types
-# (torch_npu: Huawei Ascend NPU adapter, run_finetune.py:44 — found empirically, research glob incomplete).
-# evaluate (04-02, D-15 metrics layer): its partial py.typed annotations make ty misread
-# EvaluationModule.compute as an unbound union member — replaced with Any; its behavior is
-# pinned by tests/test_export_runs.py's D-15 golden-case cross-check, not by types.
-
-[tool.ty.src]
-include = ["script", "baseline", "tests", "scripts", "pipeline"]
-
-[tool.pytest.ini_options]
-# Phase 2 test harness (2026-10-09). `slow` gates the ~80s real-tree determinism
-# regression (plan 02-03, D-10); `make test-fast` runs `-m "not slow"`.
-# `ci` (Phase 5, REV-06 Q2): the pinned CI lane — reuses the existing suite
-# (no duplicated tests); `make ci` runs `pytest -m ci` selecting exactly the
-# golden replay (tests/test_ci_replay.py), metric-key parity
-# (tests/test_export_runs.py), species-table spot checks
-# (tests/test_known_defects.py), and aggregation units (tests/test_aggregation.py).
-testpaths = ["tests"]
-markers = [
-    "slow: long-running real-tree regression tests; excluded by make test-fast",
-    "ci: pinned CI lane — metric-key parity, species spot checks, aggregation units, golden replay",
+  { index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
 ]

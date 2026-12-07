@@ -9,8 +9,7 @@ appendix:
 
 1. ``dnallm-mark/data/provenance.json`` — ``{"rows": [...]}``, one row per
    registry dataset (sorted), each carrying ``dataset`` + the six provenance
-   fields; strict-schema'd by ``schemas/provenance.json`` (the
-   tests/test_schemas.py ``provenance`` bucket).
+   fields; strict-schema'd by ``schemas/provenance.json``.
 2. ``dnallm-mark/data/provenance.csv`` — the same rows as a flat CSV (the
    n_audit.{json,csv} dual-artifact convention). **This CSV is the
    maintainer-editable surface**: corrections are made here, then ingested
@@ -50,7 +49,6 @@ See also:
     - ``script/convert_registry.py`` — the ingest path for CSV corrections.
     - ``script/audit_n_frequencies.py`` — the emission-trio convention.
     - ``schemas/provenance.json`` — the strict artifact schema.
-    - ``tests/test_build_provenance.py`` — the behavior contracts.
 """
 
 from __future__ import annotations

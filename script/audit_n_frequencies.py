@@ -74,7 +74,6 @@ See also:
     - ``pipeline/run_finetune.py`` — the ``--subset_file`` consumer and
       the filter semantics mirrored here (:832-839).
     - ``script/make_dev_splits.py`` — the untrusted-CSV reading pattern.
-    - ``tests/test_audit_n.py`` — the fixture-driven behavior contracts.
 """
 
 from __future__ import annotations

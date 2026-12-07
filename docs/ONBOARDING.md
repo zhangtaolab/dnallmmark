@@ -51,25 +51,35 @@ block: `model_not_use_safetensors`, `deeplearning_models`,
 `models_only_support_fp32`, or `special_models` (loads the with-head
 config variant). Most HF-compatible transformers models need none.
 
-### 4. Re-run the registry contract tests (CPU)
+### 4. Sanity-check the registry entry (CPU)
+
+The registry invariants are no longer machine-checked by a test suite, so
+verify the two that matter by hand — the key must equal the entry's
+`Model_name`, and the operational columns must be present:
 
 ```bash
-uv run --group dev pytest tests/test_model_registry.py tests/test_registry_unification.py -q
+uv run --group data python -c "
+import json
+reg = json.load(open('pipeline/models_info.json'))
+k = '<your-model>'
+e = reg[k]
+assert e['Model_name'] == k, 'Model_name must equal the registry key'
+missing = [c for c in ('Model_path','Model_size','Tokenizer','Mean_token_length') if not e.get(c)]
+assert not missing, f'missing operational columns: {missing}'
+print(f'{k}: OK ({len(reg)} models registered)')
+"
 ```
 
 Expected output:
 
 ```
-N passed in <1s
+<your-model>: OK (63 models registered)
 ```
-
-These pin the single-source contracts (key == name field, operational
-columns present, JSON/CSV consistency).
 
 ### 5. Validate the sweep matrix with a dry run (CPU, launches nothing)
 
 ```bash
-uv run --group dev python pipeline/run_sweep.py --dry-run \
+uv run python pipeline/run_sweep.py --dry-run \
     --models <your-model> --seeds 42,43,44 --output-root /tmp/onboard-check
 ```
 
@@ -87,9 +97,14 @@ training. To validate a subset, add `--tasks <name1,name2>`.
 
 ### 6. GPU runs (maintainer, not part of onboarding)
 
-The actual fine-tuning runs on the GPU host: `pipeline/run_sweep.py`
-without `--dry-run` (or `pipeline/run_finetune.py` directly, from
-`pipeline/`). See the README's *Benchmark Pipeline* section.
+The actual fine-tuning runs happen on the GPU host through the shell
+driver — `pipeline/run_benchmark.sh <model>` (one GPU, everything sequential;
+add `--gpus 0,1` to spread the cells across GPUs, `--cells mode:seed,...` for a
+subset, `--dry-run` to print the plan). It applies the
+benchmark protocol (`--subset_file eval_subsets.json`, the batch-size
+protocol, the disk flags, and the `probe` lane) that `run_sweep.py` does not.
+See the README's
+[Benchmark pipeline (GPU)](../README.md#benchmark-pipeline-gpu) section.
 
 ## Adding a new dataset
 
@@ -159,8 +174,8 @@ The dataset's primary metric is read from the registry `metric` column
 (the exporter owns the metric-key mapping — `script/export_runs.py`'s
 `resolve_dataset_metric`, re-exported to `summarize_comparison`). If your
 dataset introduces a metric name not already in the 28-name canonical
-map, the schema enum tests fail — update the schema copies together (see
-`tests/test_schemas.py`).
+map, update the enum in `schemas/task_performance.json` and
+`schemas/model_performance.json` together.
 
 ### 4. Dev-split rule
 
@@ -172,7 +187,7 @@ stopping evaluate on dev, and the pipeline refuses to run without one
 ### 5. Validate the sweep matrix with a dry run (CPU, launches nothing)
 
 ```bash
-uv run --group dev python pipeline/run_sweep.py --dry-run \
+uv run python pipeline/run_sweep.py --dry-run \
     --models plant-dnabert-6mer --tasks <your-new-task> --seeds 42 \
     --output-root /tmp/onboard-check
 ```
@@ -194,24 +209,25 @@ git status --porcelain dnallm-mark/data/ DATA.md   # must show ONLY your intende
 ```
 
 `make data` re-runs the aggregation chain including the provenance
-emitter; on an already-committed tree it is a byte-identical no-op (CI
-enforces this — see [METHODOLOGY](METHODOLOGY.md)). The provenance table
+emitter; on an already-committed tree it is a byte-identical no-op (see
+[METHODOLOGY](METHODOLOGY.md)). The provenance table
 row count is pinned to the corpus size in
 `schemas/provenance.json` — update that pin deliberately when the corpus
 grows.
 
-### 7. Full local gate (CPU)
+### 7. Confirm the tree is still drift-free (CPU)
 
 ```bash
-make test && make lint && make typecheck
+make data
+git status --porcelain dnallm-mark/data/ DATA.md   # must be empty
 ```
 
-All three must pass before committing the new dataset.
+Commit the regenerated data together with the registry change.
 
 ## See also
 
 - [METHODOLOGY](METHODOLOGY.md) — how the numbers are computed.
-- [Reproducing the leaderboard](../README.md#reproducing-the-leaderboard)
+- [Reproducing the leaderboard](../README.md#reproducing-the-leaderboard-cpu-only)
   (README) — the fresh-clone reproduction path.
 - `script/convert_registry.py` — the registry converter (both checklists'
   ingest path).

@@ -29,7 +29,7 @@ keywords = ["zenodo"]
     # (docs/README.md, pipeline/README.md, README.md.bak). The anchor limits the
     # suppression to the top-level README.md the D-08 decision covers. Scans that
     # report ABSOLUTE paths (`detect --no-git --source /abs/dir`) do not match the
-    # anchor and will surface the intentional link — fail-loud toward AUDIT.md D-08,
-    # never a silent over-suppression.
+    # anchor and will surface the intentional link — fail-loud toward the
+    # maintainer's D-08 decision, never a silent over-suppression.
     paths = ['''^README\.md$''']
     regexes = ['''zenodo\.org/records/19135551\?preview=1&token=''']

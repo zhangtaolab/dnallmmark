@@ -8,12 +8,10 @@ directive, 2026-10-11): executed smoke is additionally permitted as
 EXPLICIT, BOUNDED plan TASKS on this GB10 host (this machine IS the
 GB10); ``python3 -m py_compile`` remains a valid agent-side proof but
 is no longer the ONLY sanctioned form. The boundary holds: executed
-smoke lives only inside a plan's task on this host — it NEVER enters
-``make test`` or any CI workflow (CI stays GPU-free), and the full E2'
+smoke lives only inside a plan's task on this host, and the full E2'
 three-seed sweep remains maintainer dual-gate. The module banner and
-this docstring ARE that contract; CI's ruff + ty gates cover the file
-statically, and ty sees the GPU imports as ``Any`` via the existing
-``replace-imports-with-any`` config — no config change needed.
+this docstring ARE that contract; the file is checked statically only,
+since the GPU imports are never installed CPU-side.
 
 Checkable surface (every check prints a greppable ``PASS:``/``FAIL:`` line;
 ANY failure forces a final non-zero exit):

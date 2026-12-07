@@ -8,10 +8,9 @@ same statements at the implementation site.
 
 The whole chain is deterministic (sorted iteration, `sort_keys`
 serialization, no live clock) and byte-stable: re-running `make data` over
-the committed inputs reproduces every artifact bit-for-bit — an invariant
-CI enforces on every pull request (the [drift
-job](../.github/workflows/ci.yml) fails if regenerating the data tree
-produces any diff).
+the committed inputs reproduces every artifact bit-for-bit. Verify it with
+`make data && git status --porcelain dnallm-mark/data/ DATA.md` — the status
+line must be empty.
 
 ## Inputs
 
@@ -84,8 +83,7 @@ recompute was dead code, removed in 06-04 — DATA-07).
 ## Confidence intervals (vendored suite statistics)
 
 Implemented as a verbatim-vendored copy of the dnallm suite's
-`aggregate_seeds` in `script/export_runs.py` (pinned to the suite
-semantics by `tests/test_vendored_stats.py`; behavioral edits are
+`aggregate_seeds` in `script/export_runs.py` (behavioral edits are
 forbidden). Thresholds:
 
 | Seeds per cell | CI reported |
@@ -151,6 +149,6 @@ scatter plot plots them against rank score.
 | Artifact schemas | `schemas/*.json` |
 
 For how to reproduce the leaderboard from a fresh clone, see the
-[Reproducing the leaderboard](../README.md#reproducing-the-leaderboard)
+[Reproducing the leaderboard](../README.md#reproducing-the-leaderboard-cpu-only)
 section of the README. For adding a new model or dataset, see
 [Onboarding](ONBOARDING.md).

@@ -39,8 +39,7 @@ All outputs are written to ``dnallm-mark/data/``:
   generated_from, date — constants from the Configuration block; DATA-02).
 
 Arena grouping (FIX-02) is driven by the human-verified ``Category`` column of
-``pipeline/datasets_info.json`` (the maintainer-confirmed 50-row review in
-``.planning/phases/04-correctness-methodology-core/04-CATEGORY-REVIEW.md``),
+``pipeline/datasets_info.json`` (the maintainer-confirmed 50-row review),
 never by the result JSON's ``dataset.species`` producer string;
 "Multiple"-origin datasets classify into their majority arena.
 
@@ -533,9 +532,8 @@ def main():
 
     # F6 data-version stamp (DATA-02, D-17/OQ2): manifest.json constants —
     # CONSTANTS ONLY, never a live clock or a live git call in this
-    # regeneration path (the drift job must stay a byte-identical no-op).
-    # Bumped EXCLUSIVELY in migration commits, alongside CHANGELOG.md and
-    # the migration inventory.
+    # regeneration path (the chain must stay a byte-identical no-op).
+    # Bumped EXCLUSIVELY in migration commits.
     DATA_VERSION = "1.1.0"
     GENERATED_FROM = "991804613c4874bfa3f32d318340b5d7b4118ffe"  # pre-D-18-rename HEAD
     DATE = "2026-10-10"

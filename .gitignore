@@ -84,38 +84,16 @@ Thumbs.db
 # MyPy cache
 .mypy_cache/
 
-# Snapshot tars (06-04, OQ 2): deposition artifacts stay untracked; only
-# the .sha256 manifests under baseline/snapshots/ are committed as
-# tamper-evidence (mirrors baseline/data-v1.sha256). The global *.tar rule
-# above already ignores them; this entry documents the intent and stays
-# correct if that rule is ever narrowed.
-baseline/snapshots/*.tar
-
 results/
-
-.ruff_cache/
 
 # Project specific (benchmark data — downloaded/produced by the pipeline, never committed)
 datasets/
 models/
 finetuned/
-# ...except the committed canned-replay fixture tree (Phase 5, REV-06 Q1):
-# re-include the directory itself FIRST (git does not descend into an
-# ignored directory, so a child-only negation can never match), then its
-# contents — tests/test_ci_replay.py replays this exact tree in CI.
-!tests/fixtures/e2_replay/finetuned/
-!tests/fixtures/e2_replay/finetuned/**
 
 # Worktrees
 .worktrees/
 worktrees/
-
-# GSD planning scratch (untracked runtime noise)
-.planning/tmp/
-
-
-# GSD research dedup cache (ephemeral, tool-internal)
-.planning/research/.cache/
 
 # Reviewer response report (maintainer-only, never committed)
 reviewer-response/

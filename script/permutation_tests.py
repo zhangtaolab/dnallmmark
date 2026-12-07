@@ -26,7 +26,7 @@ hand-rolled shuffle or BH loop (Don't Hand-Roll). Every RNG path is seeded
 (``rng=42`` per pair, fresh per call so p-values are independent of pair
 order; threat T-05-05 — reproducibility is the integrity control), and the
 emitted JSON is canonical (sorted iteration, ``sort_keys=True``): the same
-inputs regenerate a byte-identical artifact (tests/test_permutation.py).
+inputs regenerate a byte-identical artifact.
 
 Behavior
 --------
@@ -56,7 +56,6 @@ From the repo root (explicit REPO_ROOT-relative paths, mirroring
 See also:
     - ``script/summarize_comparison.py`` — the aggregate view's producer and
       the source of the zscore vectors consumed here.
-    - ``tests/test_permutation.py`` — the synthetic-matrix unit lane.
     - ``schemas/permutation_tests.json`` — the published artifact's contract.
 """
 
