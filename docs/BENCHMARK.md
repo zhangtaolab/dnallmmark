@@ -26,7 +26,6 @@ dnallmmark/
 │   ├── vendor/chart.umd.js       # vendored Chart.js 4.4 (works offline)
 │   └── data/multiseed/           # the JSON the page reads (see "Where the leaderboard data comes from")
 ├── script/                       # CPU data toolchain
-│   ├── patch_recomputed_flops.py # rewrite MoE FLOPs in data/multiseed (--target)
 │   ├── export_runs.py            # run records -> task_performance/seed_stats/model_performance JSON (old flat layout)
 │   ├── summarize_comparison.py   # LEGACY: old model_performance/ -> models_comparison*.json (inputs removed)
 │   ├── permutation_tests.py      # LEGACY: pairwise significance tests (BH-corrected)

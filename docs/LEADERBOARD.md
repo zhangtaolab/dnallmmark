@@ -101,8 +101,7 @@ This is the paper's method, and it is what the committed aggregates encode.
 `total_flos` / `PFLOP_per_task` for **PlantHelixSeek**, **PlantBiMoE** and
 **Jamba-DNA-v1-114M-hg38** were recomputed in this repository and replace the
 paper archive's values (299 cells). `data/multiseed/flops_patch_audit.json`
-records every old/new pair, and `script/patch_recomputed_flops.py` performs the
-swap (it takes `--target <dir>` and defaults to the multiseed tree).
+records every old/new pair.
 
 FungiHelixSeek is not part of the paper roster and is absent from the data.
 
@@ -133,9 +132,6 @@ What this means for reproduction:
 - **There is no in-repo rebuild of the committed JSON.** The multiseed snapshot
   is packaged from the paper run CSVs recorded in its `manifest.json`; that
   packaging step is not in this repo.
-- **`script/patch_recomputed_flops.py` is the one working data script.** It
-  rewrites `FLOPs` in the multiseed tree for the three recomputed models and
-  the matching comparison aggregates; it does not regenerate the rest.
 - **The committed numbers are a fixed published snapshot.** They are not a
   target the current pipeline reproduces — the pipeline has had
   behaviour-changing fixes since (see the repository history), so a fresh run
@@ -175,8 +171,5 @@ outputs (`data/model_performance/`, `data/task_performance/`, `data/tasks.json`,
 `make data` does not reproduce the committed data, and cannot: there is no
 working in-repo command that rebuilds the leaderboard JSON byte-for-byte.
 
-The one script that does operate on the current data is
-`script/patch_recomputed_flops.py`, which rewrites FLOPs in `multiseed/` (see
-[FLOPs recomputation](#flops-recomputation)). Where the committed data itself
-comes from is covered in
+Where the committed data itself comes from is covered in
 [Where the leaderboard data comes from](#where-the-leaderboard-data-comes-from).
