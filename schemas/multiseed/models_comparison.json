@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "card": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size (M)": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tokenizer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "series": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "context_len (bp)": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "species": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "architecture": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mean_token_len": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "huggingface": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modelscope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "size (M)",
+        "type",
+        "tokenizer",
+        "series",
+        "context_len (bp)",
+        "species",
+        "architecture",
+        "mean_token_len",
+        "huggingface",
+        "modelscope"
+      ],
+      "additionalProperties": false
+    },
+    "perf": {
+      "type": "object",
+      "properties": {
+        "rank_score": {
+          "type": "number"
+        },
+        "z_score": {
+          "type": "number"
+        },
+        "rank_score_sd": {
+          "type": "number"
+        },
+        "z_score_sd": {
+          "type": "number"
+        },
+        "rank": {
+          "type": "number"
+        },
+        "z_rank": {
+          "type": "number"
+        },
+        "weighted_score": {
+          "type": "number"
+        },
+        "sum_zscore": {
+          "type": "number"
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost_tasks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "top1_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "top3_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "top5_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "top8_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "top10_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "avg_raw": {
+          "type": "number"
+        },
+        "avg_rank": {
+          "type": "number"
+        },
+        "sum_minmax": {
+          "type": "number"
+        },
+        "sum_robust": {
+          "type": "number"
+        },
+        "avg_PFLOPs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sum_PFLOPs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "avg_PFLOPs_without_proxy": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "valid_seeds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              42,
+              43,
+              44
+            ]
+          },
+          "uniqueItems": true,
+          "maxItems": 3
+        },
+        "per_seed": {
+          "type": "object",
+          "properties": {
+            "rank_score": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "42",
+                  "43",
+                  "44"
+                ]
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "z_score": {
+              "type": "object",
+              "propertyNames": {
+                "enum": [
+                  "42",
+                  "43",
+                  "44"
+                ]
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "rank_score",
+            "z_score"
+          ],
+          "additionalProperties": false
+        },
+        "cost_sources": {
+          "type": "object",
+          "properties": {
+            "current": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "archived_full": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "full_proxy": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unreported": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "current",
+            "archived_full",
+            "full_proxy",
+            "unreported"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "rank_score",
+        "z_score",
+        "rank_score_sd",
+        "z_score_sd",
+        "rank",
+        "z_rank",
+        "weighted_score",
+        "sum_zscore",
+        "samples",
+        "target",
+        "cost_tasks",
+        "top1_count",
+        "top3_count",
+        "top5_count",
+        "top8_count",
+        "top10_count",
+        "avg_raw",
+        "avg_rank",
+        "sum_minmax",
+        "sum_robust",
+        "avg_PFLOPs",
+        "sum_PFLOPs",
+        "avg_PFLOPs_without_proxy",
+        "valid_seeds",
+        "per_seed",
+        "cost_sources"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "model": {
+        "$ref": "#/$defs/card"
+      },
+      "performance": {
+        "$ref": "#/$defs/perf"
+      }
+    },
+    "required": [
+      "model",
+      "performance"
+    ],
+    "additionalProperties": false
+  }
+}

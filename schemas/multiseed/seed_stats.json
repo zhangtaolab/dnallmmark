@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "stats": {
+      "type": "object",
+      "properties": {
+        "n_seeds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "valid_seeds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              42,
+              43,
+              44
+            ]
+          },
+          "uniqueItems": true,
+          "maxItems": 3
+        },
+        "sd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "n_seeds",
+        "valid_seeds",
+        "sd",
+        "mean"
+      ],
+      "additionalProperties": false
+    },
+    "metric": {
+      "type": "object",
+      "properties": {
+        "per_seed": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "42",
+              "43",
+              "44"
+            ]
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "stats": {
+          "$ref": "#/$defs/stats"
+        }
+      },
+      "required": [
+        "per_seed",
+        "stats"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "FLOPs": {
+        "$ref": "#/$defs/metric"
+      },
+      "accuracy": {
+        "$ref": "#/$defs/metric"
+      },
+      "auprc": {
+        "$ref": "#/$defs/metric"
+      },
+      "auroc": {
+        "$ref": "#/$defs/metric"
+      },
+      "f1": {
+        "$ref": "#/$defs/metric"
+      },
+      "loss": {
+        "$ref": "#/$defs/metric"
+      },
+      "mcc": {
+        "$ref": "#/$defs/metric"
+      },
+      "mse": {
+        "$ref": "#/$defs/metric"
+      },
+      "pearson_r": {
+        "$ref": "#/$defs/metric"
+      },
+      "precision": {
+        "$ref": "#/$defs/metric"
+      },
+      "r2": {
+        "$ref": "#/$defs/metric"
+      },
+      "recall": {
+        "$ref": "#/$defs/metric"
+      },
+      "runtime": {
+        "$ref": "#/$defs/metric"
+      },
+      "spearman_r": {
+        "$ref": "#/$defs/metric"
+      },
+      "rank_score": {
+        "$ref": "#/$defs/metric"
+      },
+      "z_score": {
+        "$ref": "#/$defs/metric"
+      },
+      "parameters_by_seed": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "required": [
+      "FLOPs",
+      "accuracy",
+      "auprc",
+      "auroc",
+      "f1",
+      "loss",
+      "mcc",
+      "mse",
+      "pearson_r",
+      "precision",
+      "r2",
+      "recall",
+      "runtime",
+      "spearman_r",
+      "rank_score",
+      "z_score",
+      "parameters_by_seed"
+    ],
+    "additionalProperties": false
+  }
+}

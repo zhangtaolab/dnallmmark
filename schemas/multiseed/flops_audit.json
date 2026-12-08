@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "dataset": {
+        "type": "string"
+      },
+      "FLOPs": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "source": {
+        "enum": [
+          "current",
+          "archived_full",
+          "full_proxy",
+          "unreported"
+        ]
+      }
+    },
+    "required": [
+      "mode",
+      "model",
+      "dataset",
+      "FLOPs",
+      "source"
+    ],
+    "additionalProperties": false
+  }
+}

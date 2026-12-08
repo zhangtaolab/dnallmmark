@@ -1,0 +1,585 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "stats": {
+      "type": "object",
+      "properties": {
+        "n_seeds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "valid_seeds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              42,
+              43,
+              44
+            ]
+          },
+          "uniqueItems": true,
+          "maxItems": 3
+        },
+        "sd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "n_seeds",
+        "valid_seeds",
+        "sd",
+        "mean"
+      ],
+      "additionalProperties": false
+    },
+    "card": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "size (M)": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tokenizer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "series": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "context_len (bp)": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "species": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "architecture": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mean_token_len": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "huggingface": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modelscope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "size (M)",
+        "type",
+        "tokenizer",
+        "series",
+        "context_len (bp)",
+        "species",
+        "architecture",
+        "mean_token_len",
+        "huggingface",
+        "modelscope"
+      ],
+      "additionalProperties": false
+    },
+    "dataset": {
+      "type": "object",
+      "properties": {
+        "species": {
+          "enum": [
+            "Animals",
+            "Plants",
+            "Microbe",
+            "Multiple"
+          ]
+        },
+        "type": {
+          "enum": [
+            "binary",
+            "multiclass",
+            "multilabel",
+            "regression"
+          ]
+        },
+        "labels": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "metric": {
+          "enum": [
+            "mcc",
+            "auprc",
+            "r2"
+          ]
+        },
+        "train": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dev": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "test": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "species",
+        "type",
+        "labels",
+        "length",
+        "metric",
+        "train",
+        "dev",
+        "test"
+      ],
+      "additionalProperties": false
+    },
+    "params": {
+      "type": "object",
+      "properties": {
+        "batch_size": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "epochs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gradient_accumulation_steps": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "learning_rate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "steps": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "warmup": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bf16": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "fp16": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "lr_scheduler_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "batch_size",
+        "epochs",
+        "gradient_accumulation_steps",
+        "learning_rate",
+        "steps",
+        "warmup",
+        "bf16",
+        "fp16",
+        "lr_scheduler_type"
+      ],
+      "additionalProperties": false
+    },
+    "values": {
+      "type": "object",
+      "properties": {
+        "FLOPs": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "accuracy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "auprc": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "auroc": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "f1": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "loss": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "mcc": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "mse": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "pearson_r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "r2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "recall": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "runtime": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "spearman_r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "rank_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "z_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "const": ""
+            }
+          ]
+        }
+      },
+      "required": [
+        "FLOPs",
+        "accuracy",
+        "auprc",
+        "auroc",
+        "f1",
+        "loss",
+        "mcc",
+        "mse",
+        "pearson_r",
+        "precision",
+        "r2",
+        "recall",
+        "runtime",
+        "spearman_r",
+        "rank_score",
+        "z_score"
+      ],
+      "additionalProperties": false
+    },
+    "statistics": {
+      "type": "object",
+      "properties": {
+        "FLOPs": {
+          "$ref": "#/$defs/stats"
+        },
+        "accuracy": {
+          "$ref": "#/$defs/stats"
+        },
+        "auprc": {
+          "$ref": "#/$defs/stats"
+        },
+        "auroc": {
+          "$ref": "#/$defs/stats"
+        },
+        "f1": {
+          "$ref": "#/$defs/stats"
+        },
+        "loss": {
+          "$ref": "#/$defs/stats"
+        },
+        "mcc": {
+          "$ref": "#/$defs/stats"
+        },
+        "mse": {
+          "$ref": "#/$defs/stats"
+        },
+        "pearson_r": {
+          "$ref": "#/$defs/stats"
+        },
+        "precision": {
+          "$ref": "#/$defs/stats"
+        },
+        "r2": {
+          "$ref": "#/$defs/stats"
+        },
+        "recall": {
+          "$ref": "#/$defs/stats"
+        },
+        "runtime": {
+          "$ref": "#/$defs/stats"
+        },
+        "spearman_r": {
+          "$ref": "#/$defs/stats"
+        },
+        "rank_score": {
+          "$ref": "#/$defs/stats"
+        },
+        "z_score": {
+          "$ref": "#/$defs/stats"
+        }
+      },
+      "required": [
+        "FLOPs",
+        "accuracy",
+        "auprc",
+        "auroc",
+        "f1",
+        "loss",
+        "mcc",
+        "mse",
+        "pearson_r",
+        "precision",
+        "r2",
+        "recall",
+        "runtime",
+        "spearman_r",
+        "rank_score",
+        "z_score"
+      ],
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "$ref": "#/$defs/card"
+        },
+        "parameters": {
+          "$ref": "#/$defs/params"
+        },
+        "performance": {
+          "$ref": "#/$defs/values"
+        },
+        "statistics": {
+          "$ref": "#/$defs/statistics"
+        },
+        "valid_seeds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              42,
+              43,
+              44
+            ]
+          },
+          "uniqueItems": true,
+          "maxItems": 3
+        },
+        "flops_source": {
+          "enum": [
+            "current",
+            "archived_full",
+            "full_proxy",
+            "unreported"
+          ]
+        },
+        "architecture": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "test_count_match": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "parameters",
+        "performance",
+        "statistics",
+        "valid_seeds",
+        "flops_source"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "info": {
+      "$ref": "#/$defs/dataset"
+    },
+    "performance": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "required": [
+    "info",
+    "performance"
+  ],
+  "additionalProperties": false
+}

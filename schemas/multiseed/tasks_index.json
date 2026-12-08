@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "2.0.0"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "species": {
+            "enum": [
+              "Animals",
+              "Plants",
+              "Microbe",
+              "Multiple"
+            ]
+          },
+          "type": {
+            "enum": [
+              "binary",
+              "multiclass",
+              "multilabel",
+              "regression"
+            ]
+          },
+          "labels": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "length": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "metric": {
+            "enum": [
+              "mcc",
+              "auprc",
+              "r2"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "displayName",
+          "fileName",
+          "species",
+          "type",
+          "labels",
+          "length",
+          "metric"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "count",
+    "tasks"
+  ],
+  "additionalProperties": false
+}

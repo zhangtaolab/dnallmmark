@@ -1,0 +1,5950 @@
+{
+  "info": {
+    "dev": 5492,
+    "labels": 1,
+    "length": 500,
+    "metric": "r2",
+    "species": "Plants",
+    "test": 39035,
+    "train": 21894,
+    "type": "regression"
+  },
+  "performance": {
+    "DNABERT-2-117M": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Bert",
+        "context_len (bp)": 10000,
+        "huggingface": "zhihan1996/DNABERT-2-117M",
+        "mean_token_len": 6,
+        "modelscope": "lgq12697/DNABERT-2-117M",
+        "name": "DNABERT-2",
+        "series": "DNABERT",
+        "size (M)": 117,
+        "species": "multi-species",
+        "tokenizer": "BPE",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 3815965990698209.5,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.48075103759765625,
+        "mcc": "",
+        "mse": 0.48075103895294596,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.008333333333333333,
+        "rank_score": 28.333333333333332,
+        "recall": "",
+        "runtime": 299.6299999999998,
+        "spearman_r": 0.16635158056874297,
+        "z_score": 0.7915814766839491
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 3815965990698209.5,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.48075103759765625,
+          "n_seeds": 3,
+          "sd": 0.0018310781792336655,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.48075103895294596,
+          "n_seeds": 3,
+          "sd": 0.001831084394930579,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.008333333333333333,
+          "n_seeds": 3,
+          "sd": 0.003785938897200182,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 28.333333333333332,
+          "n_seeds": 3,
+          "sd": 1.5275252316519465,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 299.6299999999998,
+          "n_seeds": 3,
+          "sd": 0.5741644276685659,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.16635158056874297,
+          "n_seeds": 3,
+          "sd": 0.012874343864356224,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.7915814766839491,
+          "n_seeds": 3,
+          "sd": 0.26285547250575886,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "GENERanno-eukaryote-0.5b-base": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Generanno",
+        "context_len (bp)": 8192,
+        "huggingface": "GenerTeam/GENERanno-eukaryote-0.5b-base",
+        "mean_token_len": 1,
+        "modelscope": "lgq12697/GENERanno-eukaryote-0.5b-base",
+        "name": "GENERanno-Euk",
+        "series": "GenerTeam",
+        "size (M)": 493,
+        "species": "eukaryote",
+        "tokenizer": "singlebase",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": 16.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 9.757382000643072e+16,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5153387188911438,
+        "mcc": "",
+        "mse": 0.5153387267249059,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.081,
+        "rank_score": 23.0,
+        "recall": "",
+        "runtime": 4025.737833333333,
+        "spearman_r": 0.22916016151126395,
+        "z_score": 0.5177217783970017
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 9.757382000643072e+16,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5153387188911438,
+          "n_seeds": 3,
+          "sd": 0.01997394517880221,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5153387267249059,
+          "n_seeds": 3,
+          "sd": 0.019973910187616427,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.081,
+          "n_seeds": 3,
+          "sd": 0.04215447781671599,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 23.0,
+          "n_seeds": 3,
+          "sd": 3.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 4025.737833333333,
+          "n_seeds": 3,
+          "sd": 392.5491373375608,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.22916016151126395,
+          "n_seeds": 3,
+          "sd": 0.011467698459071507,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.5177217783970017,
+          "n_seeds": 3,
+          "sd": 0.1571636521332107,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "GROVER": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Bert",
+        "context_len (bp)": 2040,
+        "huggingface": "PoetschLab/GROVER",
+        "mean_token_len": 4,
+        "modelscope": "lgq12697/GROVER",
+        "name": "GROVER",
+        "series": "GROVER",
+        "size (M)": 87,
+        "species": "human",
+        "tokenizer": "BPE",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 4286427563616678.5,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.628705362478892,
+        "mcc": "",
+        "mse": 0.6287053826576402,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.31866666666666665,
+        "rank_score": 8.0,
+        "recall": "",
+        "runtime": 91.49146666666644,
+        "spearman_r": 0.20246580803152936,
+        "z_score": -0.45563080171952847
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 4286427563616678.5,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.628705362478892,
+          "n_seeds": 3,
+          "sd": 0.0906124213951968,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.6287053826576402,
+          "n_seeds": 3,
+          "sd": 0.09061243962015757,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.31866666666666665,
+          "n_seeds": 3,
+          "sd": 0.19002719103679175,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 8.0,
+          "n_seeds": 3,
+          "sd": 6.244997998398398,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 91.49146666666644,
+          "n_seeds": 3,
+          "sd": 3.3379053856172596,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.20246580803152936,
+          "n_seeds": 3,
+          "sd": 0.009090604045019782,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": -0.45563080171952847,
+          "n_seeds": 3,
+          "sd": 0.61546178481801,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "Mistral-DNA-v1-417M-Athaliana": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Mistral",
+        "context_len (bp)": 10240,
+        "huggingface": "RaphaelMourad/Mistral-DNA-v1-417M-Athaliana",
+        "mean_token_len": 6,
+        "modelscope": "lgq12697/Mistral-DNA-v1-417M-Athaliana",
+        "name": "MistralDNA-417m-Ath",
+        "series": "RaphaelMourad",
+        "size (M)": 419,
+        "species": "athaliana",
+        "tokenizer": "BPE",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": 16.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1.391097815244288e+16,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.6660212874412537,
+        "mcc": "",
+        "mse": 0.6660212454903981,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.3973333333333333,
+        "rank_score": 4.333333333333333,
+        "recall": "",
+        "runtime": 375.3326666666665,
+        "spearman_r": 0.0043120368293264,
+        "z_score": -0.6134303951698694
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 1.391097815244288e+16,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.6660212874412537,
+          "n_seeds": 3,
+          "sd": 0.045252948079675115,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.6660212454903981,
+          "n_seeds": 3,
+          "sd": 0.04525295428133451,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.3973333333333333,
+          "n_seeds": 3,
+          "sd": 0.09503858865394274,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 4.333333333333333,
+          "n_seeds": 3,
+          "sd": 0.5773502691896258,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 375.3326666666665,
+          "n_seeds": 3,
+          "sd": 9.833969683872901,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.0043120368293264,
+          "n_seeds": 3,
+          "sd": 0.001272761879209227,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": -0.6134303951698694,
+          "n_seeds": 3,
+          "sd": 0.3160045813971335,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "Mistral-DNA-v1-422M-hg38": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Mistral",
+        "context_len (bp)": 10240,
+        "huggingface": "RaphaelMourad/Mistral-DNA-v1-422M-hg38",
+        "mean_token_len": 6,
+        "modelscope": "lgq12697/Mistral-DNA-v1-422M-hg38",
+        "name": "MistralDNA-422m-Hg38",
+        "series": "RaphaelMourad",
+        "size (M)": 419,
+        "species": "human",
+        "tokenizer": "BPE",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": 16.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1.391097815244288e+16,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.7072688738505045,
+        "mcc": "",
+        "mse": 0.7072688682049973,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.4836666666666667,
+        "rank_score": 7.0,
+        "recall": "",
+        "runtime": 515.1199666666665,
+        "spearman_r": 0.1253829653243791,
+        "z_score": -0.4813997728906901
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 1.391097815244288e+16,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.7072688738505045,
+          "n_seeds": 3,
+          "sd": 0.19929860125852872,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.7072688682049973,
+          "n_seeds": 3,
+          "sd": 0.19929859163933275,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.4836666666666667,
+          "n_seeds": 3,
+          "sd": 0.41768927845149834,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 7.0,
+          "n_seeds": 3,
+          "sd": 6.244997998398398,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 515.1199666666665,
+          "n_seeds": 3,
+          "sd": 31.414414910568325,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.1253829653243791,
+          "n_seeds": 3,
+          "sd": 0.02256887982224635,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": -0.4813997728906901,
+          "n_seeds": 3,
+          "sd": 0.7702801745139161,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "ModernBERT-DNA-v1-37M-hg38": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "ModernBert",
+        "context_len (bp)": 10240,
+        "huggingface": "RaphaelMourad/ModernBERT-DNA-v1-37M-hg38",
+        "mean_token_len": 6,
+        "modelscope": "lgq12697/ModernBERT-DNA-v1-37M-hg38",
+        "name": "ModernBERTDNA-37m-Hg38",
+        "series": "RaphaelMourad",
+        "size (M)": 37,
+        "species": "human",
+        "tokenizer": "BPE",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1126633009278690.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.827681283156077,
+        "mcc": "",
+        "mse": 0.827681272764194,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.7363333333333334,
+        "rank_score": 7.0,
+        "recall": "",
+        "runtime": 52.5310333333332,
+        "spearman_r": -0.0040777774864869665,
+        "z_score": -1.7916008376932933
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 1126633009278690.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.827681283156077,
+          "n_seeds": 3,
+          "sd": 0.420518571954919,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.827681272764194,
+          "n_seeds": 3,
+          "sd": 0.42051858345283,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.7363333333333334,
+          "n_seeds": 3,
+          "sd": 0.882233718089109,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 7.0,
+          "n_seeds": 3,
+          "sd": 8.888194417315589,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 52.5310333333332,
+          "n_seeds": 3,
+          "sd": 1.675949111200307,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": -0.0040777774864869665,
+          "n_seeds": 3,
+          "sd": 0.005250401474002948,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": -1.7916008376932933,
+          "n_seeds": 3,
+          "sd": 2.480975957609553,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "Omni-DNA-700M": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "OLMo",
+        "context_len (bp)": 1500,
+        "huggingface": "zehui127/Omni-DNA-700M",
+        "mean_token_len": 6,
+        "modelscope": "lgq12697/Omni-DNA-700M",
+        "name": "Omni-DNA-700m",
+        "series": "Omni-DNA",
+        "size (M)": 617,
+        "species": "multi-species",
+        "tokenizer": "BPE",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": 16.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 2.044357147597824e+16,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.550220767656962,
+        "mcc": "",
+        "mse": 0.5502207701288443,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.154,
+        "rank_score": 14.833333333333334,
+        "recall": "",
+        "runtime": 511.1996666666667,
+        "spearman_r": 0.15081713479412104,
+        "z_score": 0.26787431435612713
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 2.044357147597824e+16,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.550220767656962,
+          "n_seeds": 3,
+          "sd": 0.050299198118848816,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5502207701288443,
+          "n_seeds": 3,
+          "sd": 0.05029923005304031,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.154,
+          "n_seeds": 3,
+          "sd": 0.1056976820937905,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 14.833333333333334,
+          "n_seeds": 3,
+          "sd": 7.653975002136689,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 511.1996666666667,
+          "n_seeds": 3,
+          "sd": 3.0807703425171273,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.15081713479412104,
+          "n_seeds": 3,
+          "sd": 0.0062564639495894196,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.26787431435612713,
+          "n_seeds": 3,
+          "sd": 0.27423188068328364,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "OmniNA-220m": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Llama",
+        "context_len (bp)": 3000,
+        "huggingface": "XLS/OmniNA-220m",
+        "mean_token_len": 6,
+        "modelscope": "lgq12697/OmniNA-220m",
+        "name": "OmniNA-220m",
+        "series": "OmniNA",
+        "size (M)": 301,
+        "species": "multi-species",
+        "tokenizer": "BPE",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": 16.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 8992758087290881.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5563780268033346,
+        "mcc": "",
+        "mse": 0.5563780457045547,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.167,
+        "rank_score": 14.333333333333334,
+        "recall": "",
+        "runtime": 352.70143333333317,
+        "spearman_r": 0.12361694321952187,
+        "z_score": 0.28024890656150087
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 8992758087290881.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5563780268033346,
+          "n_seeds": 3,
+          "sd": 0.0443175602344924,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5563780457045547,
+          "n_seeds": 3,
+          "sd": 0.04431756277612969,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.167,
+          "n_seeds": 3,
+          "sd": 0.0928924108848511,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 14.333333333333334,
+          "n_seeds": 3,
+          "sd": 8.326663997864532,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 352.70143333333317,
+          "n_seeds": 3,
+          "sd": 36.22123582048709,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.12361694321952187,
+          "n_seeds": 3,
+          "sd": 0.010519448924557456,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.28024890656150087,
+          "n_seeds": 3,
+          "sd": 0.23595542913965042,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "PlantBiMoE": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "BiMamba+MoE",
+        "context_len (bp)": 32768,
+        "huggingface": "plant-llms/PlantBiMoE",
+        "mean_token_len": 1,
+        "modelscope": "lgq12697/PlantBiMoE",
+        "name": "PlantBiMoE",
+        "series": "PlantBiMoE",
+        "size (M)": 116,
+        "species": "plants",
+        "tokenizer": "singlebase",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1.7918590430363418e+16,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.4825042486190796,
+        "mcc": "",
+        "mse": 0.48250424255349517,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.012333333333333333,
+        "rank_score": 28.333333333333332,
+        "recall": "",
+        "runtime": 991.7754333333332,
+        "spearman_r": 0.2515662904615001,
+        "z_score": 0.8089624567438296
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 1.7918590430363418e+16,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.4825042486190796,
+          "n_seeds": 3,
+          "sd": 0.012634648135063407,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.48250424255349517,
+          "n_seeds": 3,
+          "sd": 0.012634650060437895,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.012333333333333333,
+          "n_seeds": 3,
+          "sd": 0.026633312473917568,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 28.333333333333332,
+          "n_seeds": 3,
+          "sd": 2.5166114784235836,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 991.7754333333332,
+          "n_seeds": 3,
+          "sd": 359.74628552787493,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.2515662904615001,
+          "n_seeds": 3,
+          "sd": 0.019653534722173165,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.8089624567438296,
+          "n_seeds": 3,
+          "sd": 0.34222253308122313,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ],
+      "flops_origin": "repo_v3_recomputed"
+    },
+    "PlantCAD2-Medium-l48-d1024": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Caduceus",
+        "context_len (bp)": 8192,
+        "huggingface": "kuleshov-group/PlantCAD2-Medium-l48-d1024",
+        "mean_token_len": 1,
+        "modelscope": "lgq12697/PlantCAD2-Medium-l48-d1024",
+        "name": "PlantCAD2-Medium",
+        "series": "PlantCAD",
+        "size (M)": 621,
+        "species": "plants",
+        "tokenizer": "singlebase",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": 12.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1.2284576788783104e+17,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.47030900915463764,
+        "mcc": "",
+        "mse": 0.47030899587967756,
+        "pearson_r": "",
+        "precision": "",
+        "r2": 0.013333333333333334,
+        "rank_score": 29.333333333333332,
+        "recall": "",
+        "runtime": 4708.318200000001,
+        "spearman_r": 0.2849129097500405,
+        "z_score": 0.8532908541798662
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 1.2284576788783104e+17,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.47030900915463764,
+          "n_seeds": 3,
+          "sd": 0.017769485678071035,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.47030899587967756,
+          "n_seeds": 3,
+          "sd": 0.01776951604739092,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": 0.013333333333333334,
+          "n_seeds": 3,
+          "sd": 0.03731398308052001,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 29.333333333333332,
+          "n_seeds": 3,
+          "sd": 1.5275252316519468,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 4708.318200000001,
+          "n_seeds": 3,
+          "sd": 507.66089256999095,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.2849129097500405,
+          "n_seeds": 3,
+          "sd": 0.012593408194081763,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.8532908541798662,
+          "n_seeds": 3,
+          "sd": 0.2653553443762457,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "PlantCAD2-Small-l24-d0768": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Caduceus",
+        "context_len (bp)": 8192,
+        "huggingface": "kuleshov-group/PlantCAD2-Small-l24-d0768",
+        "mean_token_len": 1,
+        "modelscope": "lgq12697/PlantCAD2-Small-l24-d0768",
+        "name": "PlantCAD2-Small",
+        "series": "PlantCAD",
+        "size (M)": 176,
+        "species": "plants",
+        "tokenizer": "singlebase",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": 16.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 3.4809533480577024e+16,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.47229382395744324,
+        "mcc": "",
+        "mse": 0.47229381849402713,
+        "pearson_r": "",
+        "precision": "",
+        "r2": 0.009333333333333332,
+        "rank_score": 29.333333333333332,
+        "recall": "",
+        "runtime": 1983.7718999999997,
+        "spearman_r": 0.3104025226742752,
+        "z_score": 0.8921099073048943
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 3.4809533480577024e+16,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.47229382395744324,
+          "n_seeds": 3,
+          "sd": 0.011171917112528618,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.47229381849402713,
+          "n_seeds": 3,
+          "sd": 0.011171923971595311,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": 0.009333333333333332,
+          "n_seeds": 3,
+          "sd": 0.023352373184182658,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 29.333333333333332,
+          "n_seeds": 3,
+          "sd": 0.5773502691896258,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 1983.7718999999997,
+          "n_seeds": 3,
+          "sd": 34.25154452853192,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.3104025226742752,
+          "n_seeds": 3,
+          "sd": 0.01028452058298711,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.8921099073048943,
+          "n_seeds": 3,
+          "sd": 0.4055443567314073,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "PlantDNAMamba2": {
+      "flops_source": "current",
+      "model": {
+        "architecture": null,
+        "context_len (bp)": null,
+        "huggingface": null,
+        "mean_token_len": 6,
+        "modelscope": null,
+        "name": "PlantDNAMamba2",
+        "series": null,
+        "size (M)": 370,
+        "species": "plants",
+        "tokenizer": "BPE",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": 16.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1.061339113234944e+16,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5139931440353394,
+        "mcc": "",
+        "mse": 0.5139931548752781,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.07833333333333334,
+        "rank_score": 23.0,
+        "recall": "",
+        "runtime": 932.9091333333332,
+        "spearman_r": 0.15680119039698712,
+        "z_score": 0.529757620259297
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 1.061339113234944e+16,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5139931440353394,
+          "n_seeds": 3,
+          "sd": 0.009405440330923364,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5139931548752781,
+          "n_seeds": 3,
+          "sd": 0.00940543232188973,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.07833333333333334,
+          "n_seeds": 3,
+          "sd": 0.019655363983740758,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 23.0,
+          "n_seeds": 3,
+          "sd": 2.6457513110645907,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 932.9091333333332,
+          "n_seeds": 3,
+          "sd": 17.85204697347984,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.15680119039698712,
+          "n_seeds": 3,
+          "sd": 0.014764460456515898,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.529757620259297,
+          "n_seeds": 3,
+          "sd": 0.1385375649362162,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "PlantGFM": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Hyena",
+        "context_len (bp)": 65536,
+        "huggingface": "hu-lab/PlantGFM",
+        "mean_token_len": 1,
+        "modelscope": null,
+        "name": "PlantGFM",
+        "series": "PlantGFM",
+        "size (M)": 220,
+        "species": "plants",
+        "tokenizer": "singlebase",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": 8.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 2.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 4.44651680115671e+16,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5045697093009949,
+        "mcc": "",
+        "mse": 0.5045697420903265,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.05833333333333333,
+        "rank_score": 23.166666666666668,
+        "recall": "",
+        "runtime": 1000.6278666666666,
+        "spearman_r": 0.199629826231308,
+        "z_score": 0.5399350464446594
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 4.44651680115671e+16,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5045697093009949,
+          "n_seeds": 3,
+          "sd": 0.01796797965468614,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5045697420903265,
+          "n_seeds": 3,
+          "sd": 0.017968004743615054,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.05833333333333333,
+          "n_seeds": 3,
+          "sd": 0.03787259343289463,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 23.166666666666668,
+          "n_seeds": 3,
+          "sd": 4.645786621588785,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 1000.6278666666666,
+          "n_seeds": 3,
+          "sd": 15.477471513245858,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.199629826231308,
+          "n_seeds": 3,
+          "sd": 0.019530803613132794,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.5399350464446594,
+          "n_seeds": 3,
+          "sd": 0.15602669902939473,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "PlantHelixSeek": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "HelixSeek (Transformer + KDA + MLA + MoE)",
+        "context_len (bp)": 8192,
+        "huggingface": "zhangtaolab/PlantHelixSeek",
+        "mean_token_len": 1,
+        "modelscope": "zhangtaolab/PlantHelixSeek",
+        "name": "PlantHelixSeek",
+        "series": "PlantHelixSeek",
+        "size (M)": 470,
+        "species": "plants",
+        "tokenizer": "singlebase",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 5.202818009775296e+16,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.47709227601687115,
+        "mcc": "",
+        "mse": 0.4770922734269021,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.0006666666666666673,
+        "rank_score": 28.666666666666668,
+        "recall": "",
+        "runtime": 3855.8328333333334,
+        "spearman_r": 0.32615094127448463,
+        "z_score": 0.8555952798457221
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 5.202818009775296e+16,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.47709227601687115,
+          "n_seeds": 3,
+          "sd": 0.03326234931632418,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.4770922734269021,
+          "n_seeds": 3,
+          "sd": 0.0332623470783734,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.0006666666666666673,
+          "n_seeds": 3,
+          "sd": 0.06978777352325645,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 28.666666666666668,
+          "n_seeds": 3,
+          "sd": 3.2145502536643185,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 3855.8328333333334,
+          "n_seeds": 3,
+          "sd": 2264.6927378134487,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.32615094127448463,
+          "n_seeds": 3,
+          "sd": 0.010107366483215058,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.8555952798457221,
+          "n_seeds": 3,
+          "sd": 0.45372316038663724,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ],
+      "flops_origin": "repo_v3_recomputed"
+    },
+    "SPACE": {
+      "flops_source": "archived_full",
+      "model": {
+        "architecture": "CNN+Transformer (MoE)",
+        "context_len (bp)": 196608,
+        "huggingface": "yangyz1230/space",
+        "mean_token_len": 1,
+        "modelscope": "lgq12697/space",
+        "name": "SPACE",
+        "series": "SPACE",
+        "size (M)": 589,
+        "species": "human+mouse",
+        "tokenizer": "one-hot",
+        "type": "DL"
+      },
+      "parameters": {
+        "batch_size": 32.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1455810170720256.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5699107050895691,
+        "mcc": "",
+        "mse": 0.5699106958986705,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.19566666666666666,
+        "rank_score": 13.333333333333334,
+        "recall": "",
+        "runtime": 364.9292999999997,
+        "spearman_r": 0.08058186974499655,
+        "z_score": -0.07033324217258226
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5699107050895691,
+          "n_seeds": 3,
+          "sd": 0.032979115753279546,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5699106958986705,
+          "n_seeds": 3,
+          "sd": 0.032979115810838275,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.19566666666666666,
+          "n_seeds": 3,
+          "sd": 0.06898067362191627,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 13.333333333333334,
+          "n_seeds": 3,
+          "sd": 5.507570547286102,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 364.9292999999997,
+          "n_seeds": 3,
+          "sd": 2.537907486493488,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.08058186974499655,
+          "n_seeds": 3,
+          "sd": 0.01695890819189176,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": -0.07033324217258226,
+          "n_seeds": 3,
+          "sd": 0.5968026738361353,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "agro-nucleotide-transformer-1b": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "ESM",
+        "context_len (bp)": 6000,
+        "huggingface": "InstaDeepAI/agro-nucleotide-transformer-1b",
+        "mean_token_len": 6,
+        "modelscope": "lgq12697/agro-nucleotide-transformer-1b",
+        "name": "AgroNT",
+        "series": "Nucleotide Transformer",
+        "size (M)": 985,
+        "species": "plants",
+        "tokenizer": "k-mer",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": 9.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 3.273932750705658e+16,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5146592358748118,
+        "mcc": "",
+        "mse": 0.514659200197379,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.07933333333333333,
+        "rank_score": 22.0,
+        "recall": "",
+        "runtime": 1142.0046666666665,
+        "spearman_r": 0.17980012061487663,
+        "z_score": 0.44524203302009036
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 3.273932750705658e+16,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5146592358748118,
+          "n_seeds": 3,
+          "sd": 0.025433368944064297,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.514659200197379,
+          "n_seeds": 3,
+          "sd": 0.025433373474453933,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.07933333333333333,
+          "n_seeds": 3,
+          "sd": 0.05335103872778236,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 22.0,
+          "n_seeds": 3,
+          "sd": 5.5677643628300215,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 1142.0046666666665,
+          "n_seeds": 3,
+          "sd": 50.255983772714444,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.17980012061487663,
+          "n_seeds": 3,
+          "sd": 0.006651462788117335,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.44524203302009036,
+          "n_seeds": 3,
+          "sd": 0.0896796293390581,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "caduceus-ph_seqlen-131k_d_model-256_n_layer-16": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Caduceus",
+        "context_len (bp)": 131072,
+        "huggingface": "kuleshov-group/caduceus-ph_seqlen-131k_d_model-256_n_layer-16",
+        "mean_token_len": 1,
+        "modelscope": "lgq12697/caduceus-ph_seqlen-131k_d_model-256_n_layer-16",
+        "name": "Caduceus-PH-131k",
+        "series": "Caduceus",
+        "size (M)": 8,
+        "species": "human",
+        "tokenizer": "singlebase",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1527501341177856.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.524731437365214,
+        "mcc": "",
+        "mse": 0.5247314274111007,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.10033333333333333,
+        "rank_score": 21.166666666666668,
+        "recall": "",
+        "runtime": 166.25206666666642,
+        "spearman_r": 0.08788160596628507,
+        "z_score": 0.442810253040774
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 1527501341177856.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.524731437365214,
+          "n_seeds": 3,
+          "sd": 0.03193235208119533,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5247314274111007,
+          "n_seeds": 3,
+          "sd": 0.031932356690819674,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.10033333333333333,
+          "n_seeds": 3,
+          "sd": 0.06690540586031396,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 21.166666666666668,
+          "n_seeds": 3,
+          "sd": 4.536885862938733,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 166.25206666666642,
+          "n_seeds": 3,
+          "sd": 0.5886082086867357,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.08788160596628507,
+          "n_seeds": 3,
+          "sd": 0.036394031921318966,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.442810253040774,
+          "n_seeds": 3,
+          "sd": 0.17613978352091894,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "caduceus-ps_seqlen-131k_d_model-256_n_layer-16": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Caduceus",
+        "context_len (bp)": 131072,
+        "huggingface": "kuleshov-group/caduceus-ps_seqlen-131k_d_model-256_n_layer-16",
+        "mean_token_len": 1,
+        "modelscope": "lgq12697/caduceus-ps_seqlen-131k_d_model-256_n_layer-16",
+        "name": "Caduceus-PS-131k",
+        "series": "Caduceus",
+        "size (M)": 8,
+        "species": "human",
+        "tokenizer": "singlebase",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1527501341177856.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.54210298260053,
+        "mcc": "",
+        "mse": 0.5421029821396504,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.13733333333333334,
+        "rank_score": 15.0,
+        "recall": "",
+        "runtime": 330.5734999999998,
+        "spearman_r": 0.11710766013657421,
+        "z_score": 0.20571524473387282
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 1527501341177856.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.54210298260053,
+          "n_seeds": 3,
+          "sd": 0.04138985244121228,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5421029821396504,
+          "n_seeds": 3,
+          "sd": 0.04138983047758098,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.13733333333333334,
+          "n_seeds": 3,
+          "sd": 0.08714547224803669,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 15.0,
+          "n_seeds": 3,
+          "sd": 9.643650760992955,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 330.5734999999998,
+          "n_seeds": 3,
+          "sd": 1.0920629240113855,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.11710766013657421,
+          "n_seeds": 3,
+          "sd": 0.08697971454537679,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.20571524473387282,
+          "n_seeds": 3,
+          "sd": 0.4806720563635078,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "evo2_1b_base": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "StripeHyena2",
+        "context_len (bp)": 8192,
+        "huggingface": "arcinstitute/evo2_1b_base",
+        "mean_token_len": 1,
+        "modelscope": "lgq12697/evo2_1b_base",
+        "name": "Evo2-1b-Base",
+        "series": "EVO",
+        "size (M)": 1108,
+        "species": "multi-species",
+        "tokenizer": "singlebase",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 2.189941482431039e+17,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5777144432067871,
+        "mcc": "",
+        "mse": 0.5777144457748081,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.21166666666666667,
+        "rank_score": 10.666666666666666,
+        "recall": "",
+        "runtime": 5742.599433333334,
+        "spearman_r": 0.1618294656674928,
+        "z_score": 0.06563207944127293
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 2.189941482431039e+17,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5777144432067871,
+          "n_seeds": 3,
+          "sd": 0.022642514131756823,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5777144457748081,
+          "n_seeds": 3,
+          "sd": 0.022642495069605972,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.21166666666666667,
+          "n_seeds": 3,
+          "sd": 0.04754296302643887,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 10.666666666666666,
+          "n_seeds": 3,
+          "sd": 2.3094010767585034,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 5742.599433333334,
+          "n_seeds": 3,
+          "sd": 1720.4696831270296,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.1618294656674928,
+          "n_seeds": 3,
+          "sd": 0.024553118537980305,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.06563207944127293,
+          "n_seeds": 3,
+          "sd": 0.07133264066220968,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "gena-lm-bert-large-t2t": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Bert",
+        "context_len (bp)": 4500,
+        "huggingface": "AIRI-Institute/gena-lm-bert-large-t2t",
+        "mean_token_len": 9,
+        "modelscope": "lgq12697/gena-lm-bert-large-t2t",
+        "name": "Gena-LM-Large-T2T",
+        "series": "GENA-LM",
+        "size (M)": 337,
+        "species": "human",
+        "tokenizer": "BPE",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 6814230480187147.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5610009034474691,
+        "mcc": "",
+        "mse": 0.5610009206488521,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.17666666666666667,
+        "rank_score": 14.333333333333334,
+        "recall": "",
+        "runtime": 138.94096666666644,
+        "spearman_r": 0.11411367750556826,
+        "z_score": 0.20728041618362614
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 6814230480187147.0,
+          "n_seeds": 3,
+          "sd": 1.224744871391589,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5610009034474691,
+          "n_seeds": 3,
+          "sd": 0.031905098583969706,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5610009206488521,
+          "n_seeds": 3,
+          "sd": 0.031905080506288326,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.17666666666666667,
+          "n_seeds": 3,
+          "sd": 0.06703978918025723,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 14.333333333333334,
+          "n_seeds": 3,
+          "sd": 5.033222956847166,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 138.94096666666644,
+          "n_seeds": 3,
+          "sd": 1.604653434026542,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.11411367750556826,
+          "n_seeds": 3,
+          "sd": 0.011056022362156696,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.20728041618362614,
+          "n_seeds": 3,
+          "sd": 0.16057572730992598,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "gena-lm-bigbird-base-t2t": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "BigBird",
+        "context_len (bp)": 36000,
+        "huggingface": "AIRI-Institute/gena-lm-bigbird-base-t2t",
+        "mean_token_len": 9,
+        "modelscope": "lgq12697/gena-lm-bigbird-base-t2t",
+        "name": "Gena-LM-BigBird-T2T",
+        "series": "GENA-LM",
+        "size (M)": 114,
+        "species": "human",
+        "tokenizer": "BPE",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1937095700159754.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5263251066207886,
+        "mcc": "",
+        "mse": 0.5263251113209342,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.10400000000000002,
+        "rank_score": 19.833333333333332,
+        "recall": "",
+        "runtime": 93.07793333333315,
+        "spearman_r": 0.13986323733321768,
+        "z_score": 0.4240976912109178
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 1937095700159754.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5263251066207886,
+          "n_seeds": 3,
+          "sd": 0.005153451026370225,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5263251113209342,
+          "n_seeds": 3,
+          "sd": 0.005153461481546217,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.10400000000000002,
+          "n_seeds": 3,
+          "sd": 0.010583005244258365,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 19.833333333333332,
+          "n_seeds": 3,
+          "sd": 2.0207259421636903,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 93.07793333333315,
+          "n_seeds": 3,
+          "sd": 0.7370887079133301,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.13986323733321768,
+          "n_seeds": 3,
+          "sd": 0.005633444427209661,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.4240976912109178,
+          "n_seeds": 3,
+          "sd": 0.06461234386112945,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "gpn-brassicales": {
+      "flops_source": "archived_full",
+      "model": {
+        "architecture": "ConvNet",
+        "context_len (bp)": 512,
+        "huggingface": "songlab/gpn-brassicales",
+        "mean_token_len": 1,
+        "modelscope": "lgq12697/gpn-brassicales",
+        "name": "GPN",
+        "series": "GPN",
+        "size (M)": 66,
+        "species": "brassicales",
+        "tokenizer": "singlebase",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": 64.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1.2985029700383744e+16,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 1.10975178082784,
+        "mcc": "",
+        "mse": 1.1097517526781921,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -1.328,
+        "rank_score": 0.6666666666666666,
+        "recall": "",
+        "runtime": 240.2341333333333,
+        "spearman_r": 0.05220106791090281,
+        "z_score": -2.8975363701926278
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 1.10975178082784,
+          "n_seeds": 3,
+          "sd": 0.5687941770716598,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 1.1097517526781921,
+          "n_seeds": 3,
+          "sd": 0.5687941679257261,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -1.328,
+          "n_seeds": 3,
+          "sd": 1.1928868345320942,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 0.6666666666666666,
+          "n_seeds": 3,
+          "sd": 0.5773502691896258,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 240.2341333333333,
+          "n_seeds": 3,
+          "sd": 0.810351506035043,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.05220106791090281,
+          "n_seeds": 3,
+          "sd": 0.03097099813043678,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": -2.8975363701926278,
+          "n_seeds": 3,
+          "sd": 1.6539780177379577,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "hyenadna-large-1m-seqlen-hf": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "HyenaDNA",
+        "context_len (bp)": 1048576,
+        "huggingface": "LongSafari/hyenadna-large-1m-seqlen-hf",
+        "mean_token_len": 1,
+        "modelscope": "lgq12697/hyenadna-large-1m-seqlen-hf",
+        "name": "HyenaDNA-Large",
+        "series": "HyenaDNA",
+        "size (M)": 7,
+        "species": "human",
+        "tokenizer": "singlebase",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1295099522509824.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5484365820884705,
+        "mcc": "",
+        "mse": 0.5484365656901274,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.15066666666666667,
+        "rank_score": 15.666666666666666,
+        "recall": "",
+        "runtime": 82.98353333333317,
+        "spearman_r": 0.17389295893060072,
+        "z_score": 0.3196766241460223
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 1295099522509824.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5484365820884705,
+          "n_seeds": 3,
+          "sd": 0.02823427415457757,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5484365656901274,
+          "n_seeds": 3,
+          "sd": 0.028234260943591147,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.15066666666666667,
+          "n_seeds": 3,
+          "sd": 0.05950070027599115,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 15.666666666666666,
+          "n_seeds": 3,
+          "sd": 5.507570547286102,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 82.98353333333317,
+          "n_seeds": 3,
+          "sd": 0.9763960484009966,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.17389295893060072,
+          "n_seeds": 3,
+          "sd": 0.009784838342894198,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.3196766241460223,
+          "n_seeds": 3,
+          "sd": 0.20172266673149797,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "megaDNA_updated": {
+      "flops_source": "archived_full",
+      "model": {
+        "architecture": "Megabyte",
+        "context_len (bp)": 98304,
+        "huggingface": "lingxusb/megaDNA_updated",
+        "mean_token_len": 1,
+        "modelscope": "lgq12697/megaDNA_updated",
+        "name": "MegaDNA",
+        "series": "megaDNA",
+        "size (M)": 146,
+        "species": "bacteriophage",
+        "tokenizer": "singlebase",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": 64.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 2107469089529856.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5586469372113546,
+        "mcc": "",
+        "mse": 0.5586469431553609,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.17166666666666663,
+        "rank_score": 12.666666666666666,
+        "recall": "",
+        "runtime": 210.7060999999998,
+        "spearman_r": 0.15831680559549843,
+        "z_score": 0.12457191327293204
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5586469372113546,
+          "n_seeds": 3,
+          "sd": 0.008597163610131136,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5586469431553609,
+          "n_seeds": 3,
+          "sd": 0.00859716637016521,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.17166666666666663,
+          "n_seeds": 3,
+          "sd": 0.0178978583448784,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 12.666666666666666,
+          "n_seeds": 3,
+          "sd": 2.3094010767585034,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 210.7060999999998,
+          "n_seeds": 3,
+          "sd": 0.20943724597121674,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.15831680559549843,
+          "n_seeds": 3,
+          "sd": 0.005310170397898245,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.12457191327293204,
+          "n_seeds": 3,
+          "sd": 0.2128562997703238,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "nucleotide-transformer-v2-500m-multi-species": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "ESM",
+        "context_len (bp)": 6000,
+        "huggingface": "InstaDeepAI/nucleotide-transformer-v2-500m-multi-species",
+        "mean_token_len": 6,
+        "modelscope": "lgq12697/nucleotide-transformer-v2-500m-multi-species",
+        "name": "NT-v2-500m-Multi",
+        "series": "Nucleotide Transformer",
+        "size (M)": 494,
+        "species": "multi-species",
+        "tokenizer": "k-mer",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": 16.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 1.6340494145811298e+16,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.543795625368754,
+        "mcc": "",
+        "mse": 0.5437956359823007,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.1406666666666667,
+        "rank_score": 16.666666666666668,
+        "recall": "",
+        "runtime": 501.5569333333333,
+        "spearman_r": 0.2110338345998809,
+        "z_score": 0.29653598680636567
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 1.6340494145811298e+16,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.543795625368754,
+          "n_seeds": 3,
+          "sd": 0.05596124055172412,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5437956359823007,
+          "n_seeds": 3,
+          "sd": 0.05596123548891169,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.1406666666666667,
+          "n_seeds": 3,
+          "sd": 0.11736410581320567,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 16.666666666666668,
+          "n_seeds": 3,
+          "sd": 8.386497083606082,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 501.5569333333333,
+          "n_seeds": 3,
+          "sd": 7.415510613796855,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.2110338345998809,
+          "n_seeds": 3,
+          "sd": 0.013483536352597743,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.29653598680636567,
+          "n_seeds": 3,
+          "sd": 0.28940609581604176,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "plant-dnabert-6mer": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Bert",
+        "context_len (bp)": 2000,
+        "huggingface": "zhangtaolab/plant-dnabert-6mer",
+        "mean_token_len": 6,
+        "modelscope": "zhangtaolab/plant-dnabert-6mer",
+        "name": "PlantDNABERT-6mer",
+        "series": "PDLLMs",
+        "size (M)": 89,
+        "species": "plants",
+        "tokenizer": "k-mer",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": 16.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 2868868841790690.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5715692838033041,
+        "mcc": "",
+        "mse": 0.5715693024246037,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.19899999999999998,
+        "rank_score": 11.333333333333334,
+        "recall": "",
+        "runtime": 299.96333333333314,
+        "spearman_r": 0.13706993104768833,
+        "z_score": 0.1254526200120619
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 2868868841790690.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5715692838033041,
+          "n_seeds": 3,
+          "sd": 0.029950869978288355,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5715693024246037,
+          "n_seeds": 3,
+          "sd": 0.029950865876295297,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.19899999999999998,
+          "n_seeds": 3,
+          "sd": 0.06295236294214858,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 11.333333333333334,
+          "n_seeds": 3,
+          "sd": 4.725815626252608,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 299.96333333333314,
+          "n_seeds": 3,
+          "sd": 5.542534764287185,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.13706993104768833,
+          "n_seeds": 3,
+          "sd": 0.008945011201927226,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.1254526200120619,
+          "n_seeds": 3,
+          "sd": 0.12325311416309145,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "plant-dnagemma-BPE": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Gemma",
+        "context_len (bp)": 2000,
+        "huggingface": "zhangtaolab/plant-dnagemma-BPE",
+        "mean_token_len": 6,
+        "modelscope": "zhangtaolab/plant-dnagemma-BPE",
+        "name": "PlantDNAGemma-BPE",
+        "series": "PDLLMs",
+        "size (M)": 152,
+        "species": "plants",
+        "tokenizer": "BPE",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 4900383960652800.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.6256440480550131,
+        "mcc": "",
+        "mse": 0.6256440645272189,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.31233333333333335,
+        "rank_score": 6.0,
+        "recall": "",
+        "runtime": 115.87773333333313,
+        "spearman_r": 0.18396606940648522,
+        "z_score": -0.5659946777840875
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 4900383960652800.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.6256440480550131,
+          "n_seeds": 3,
+          "sd": 0.042892706918052886,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.6256440645272189,
+          "n_seeds": 3,
+          "sd": 0.04289270609008796,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.31233333333333335,
+          "n_seeds": 3,
+          "sd": 0.09001296202955067,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 6.0,
+          "n_seeds": 3,
+          "sd": 3.605551275463989,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 115.87773333333313,
+          "n_seeds": 3,
+          "sd": 0.5806975489300744,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.18396606940648522,
+          "n_seeds": 3,
+          "sd": 0.027029794370995987,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": -0.5659946777840875,
+          "n_seeds": 3,
+          "sd": 1.0205458231269482,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "plant-dnagpt-BPE": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "GPT",
+        "context_len (bp)": 2000,
+        "huggingface": "zhangtaolab/plant-dnagpt-BPE",
+        "mean_token_len": 6,
+        "modelscope": "zhangtaolab/plant-dnagpt-BPE",
+        "name": "PlantDNAGPT-BPE",
+        "series": "PDLLMs",
+        "size (M)": 92,
+        "species": "plants",
+        "tokenizer": "BPE",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 2849086167390720.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.6599763631820679,
+        "mcc": "",
+        "mse": 0.6599763539382068,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.38433333333333336,
+        "rank_score": 4.666666666666667,
+        "recall": "",
+        "runtime": 87.57263333333316,
+        "spearman_r": 0.1932043371103553,
+        "z_score": -0.5869767979499633
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 2849086167390720.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.6599763631820679,
+          "n_seeds": 3,
+          "sd": 0.0670472005752127,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.6599763539382068,
+          "n_seeds": 3,
+          "sd": 0.06704721935594271,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.38433333333333336,
+          "n_seeds": 3,
+          "sd": 0.1405927926080613,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 4.666666666666667,
+          "n_seeds": 3,
+          "sd": 2.8867513459481287,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 87.57263333333316,
+          "n_seeds": 3,
+          "sd": 0.45939819691990436,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.1932043371103553,
+          "n_seeds": 3,
+          "sd": 0.019177811205466685,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": -0.5869767979499633,
+          "n_seeds": 3,
+          "sd": 0.5925917806298181,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "plant-dnamamba-6mer": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Mamba",
+        "context_len (bp)": 2000,
+        "huggingface": "zhangtaolab/plant-dnamamba-6mer",
+        "mean_token_len": 6,
+        "modelscope": "zhangtaolab/plant-dnamamba-6mer",
+        "name": "PlantDNAMamba-6mer",
+        "series": "PDLLMs",
+        "size (M)": 94,
+        "species": "plants",
+        "tokenizer": "k-mer",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 3032120648259810.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5367305080095927,
+        "mcc": "",
+        "mse": 0.536730514947411,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.126,
+        "rank_score": 18.333333333333332,
+        "recall": "",
+        "runtime": 128.69786666666653,
+        "spearman_r": 0.25776941093460237,
+        "z_score": 0.37583748112137466
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 3032120648259810.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5367305080095927,
+          "n_seeds": 3,
+          "sd": 0.050715236616410635,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.536730514947411,
+          "n_seeds": 3,
+          "sd": 0.05071525812873487,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.126,
+          "n_seeds": 3,
+          "sd": 0.10666302077102448,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 18.333333333333332,
+          "n_seeds": 3,
+          "sd": 7.371114795831994,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 128.69786666666653,
+          "n_seeds": 3,
+          "sd": 0.3046291242370194,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.25776941093460237,
+          "n_seeds": 3,
+          "sd": 0.007891172804156694,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.37583748112137466,
+          "n_seeds": 3,
+          "sd": 0.3120438744657259,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "plant-dnamamba-BPE": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Mamba",
+        "context_len (bp)": 2000,
+        "huggingface": "zhangtaolab/plant-dnamamba-BPE",
+        "mean_token_len": 6,
+        "modelscope": "zhangtaolab/plant-dnamamba-BPE",
+        "name": "PlantDNAMamba-BPE",
+        "series": "PDLLMs",
+        "size (M)": 97,
+        "species": "plants",
+        "tokenizer": "BPE",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 3032120648259810.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.8806555072466532,
+        "mcc": "",
+        "mse": 0.8806555064472884,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.847,
+        "rank_score": 1.0,
+        "recall": "",
+        "runtime": 131.51823333333314,
+        "spearman_r": 0.22342609063740615,
+        "z_score": -2.053604572391492
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 3032120648259810.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.8806555072466532,
+          "n_seeds": 3,
+          "sd": 0.15816434230115192,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.8806555064472884,
+          "n_seeds": 3,
+          "sd": 0.1581643378866822,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.847,
+          "n_seeds": 3,
+          "sd": 0.3318689500390177,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 1.0,
+          "n_seeds": 3,
+          "sd": 1.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 131.51823333333314,
+          "n_seeds": 3,
+          "sd": 1.3175821201477982,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.22342609063740615,
+          "n_seeds": 3,
+          "sd": 0.04093434208347923,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": -2.053604572391492,
+          "n_seeds": 3,
+          "sd": 0.6658128561143812,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "plant-genomic-jamba": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "Jamba",
+        "context_len (bp)": 6000,
+        "huggingface": "suzuki-2001/plant-genomic-jamba",
+        "mean_token_len": 1,
+        "modelscope": "lgq12697/plant-genomic-jamba",
+        "name": "Plant-Genomic-Jamba",
+        "series": "genomic-jamba",
+        "size (M)": 49,
+        "species": "plants",
+        "tokenizer": "singlebase",
+        "type": "CLM"
+      },
+      "parameters": {
+        "batch_size": 16.0,
+        "bf16": null,
+        "epochs": 3.0,
+        "fp16": null,
+        "gradient_accumulation_steps": 1.0,
+        "learning_rate": 2e-05,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 9677941949436156.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.5656101107597351,
+        "mcc": "",
+        "mse": 0.565610114177029,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.18633333333333332,
+        "rank_score": 13.0,
+        "recall": "",
+        "runtime": 581.5941333333332,
+        "spearman_r": 0.16051059913985224,
+        "z_score": 0.10884288974883712
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 9677941949436156.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.5656101107597351,
+          "n_seeds": 3,
+          "sd": 0.01878733990037462,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.565610114177029,
+          "n_seeds": 3,
+          "sd": 0.018787343744765594,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.18633333333333332,
+          "n_seeds": 3,
+          "sd": 0.03927255190757705,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 13.0,
+          "n_seeds": 3,
+          "sd": 4.358898943540674,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 581.5941333333332,
+          "n_seeds": 3,
+          "sd": 7.475819865629056,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.16051059913985224,
+          "n_seeds": 3,
+          "sd": 0.015459552849558807,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.10884288974883712,
+          "n_seeds": 3,
+          "sd": 0.22806604095086333,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "plant-nucleotide-transformer-6mer": {
+      "flops_source": "current",
+      "model": {
+        "architecture": "ESM",
+        "context_len (bp)": 2000,
+        "huggingface": "zhangtaolab/plant-nucleotide-transformer-6mer",
+        "mean_token_len": 6,
+        "modelscope": "zhangtaolab/plant-nucleotide-transformer-6mer",
+        "name": "PlantNT-6mer",
+        "series": "PDLLMs",
+        "size (M)": 96,
+        "species": "plants",
+        "tokenizer": "k-mer",
+        "type": "MLM"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 3102739436126340.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.56861944993337,
+        "mcc": "",
+        "mse": 0.5686194175862052,
+        "pearson_r": "",
+        "precision": "",
+        "r2": -0.19299999999999998,
+        "rank_score": 11.0,
+        "recall": "",
+        "runtime": 96.75096666666649,
+        "spearman_r": 0.17361856863038552,
+        "z_score": 0.03773459444913738
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 3102739436126340.0,
+          "n_seeds": 3,
+          "sd": 0.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.56861944993337,
+          "n_seeds": 3,
+          "sd": 0.01456666466942937,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5686194175862052,
+          "n_seeds": 3,
+          "sd": 0.014566663140650696,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.19299999999999998,
+          "n_seeds": 3,
+          "sd": 0.030789608636681304,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 11.0,
+          "n_seeds": 3,
+          "sd": 2.0,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 96.75096666666649,
+          "n_seeds": 3,
+          "sd": 0.7661109210377974,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.17361856863038552,
+          "n_seeds": 3,
+          "sd": 0.013119404275553958,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.03773459444913738,
+          "n_seeds": 3,
+          "sd": 0.25710627676047737,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "supervised-baseline": {
+      "architecture": "DanQ-style",
+      "flops_source": "current",
+      "model": {
+        "architecture": null,
+        "context_len (bp)": null,
+        "huggingface": null,
+        "mean_token_len": null,
+        "modelscope": null,
+        "name": "Supervised baseline",
+        "series": "Baseline",
+        "size (M)": null,
+        "species": null,
+        "tokenizer": "one-hot",
+        "type": "Supervised"
+      },
+      "parameters": {
+        "batch_size": null,
+        "bf16": null,
+        "epochs": null,
+        "fp16": null,
+        "gradient_accumulation_steps": null,
+        "learning_rate": null,
+        "lr_scheduler_type": null,
+        "steps": null,
+        "warmup": null
+      },
+      "performance": {
+        "FLOPs": 13955859141120.0,
+        "accuracy": "",
+        "auprc": "",
+        "auroc": "",
+        "f1": "",
+        "loss": 0.512247088617053,
+        "mcc": "",
+        "mse": 0.5122472620816022,
+        "pearson_r": 0.16909788136292866,
+        "precision": "",
+        "r2": -0.07450987767692253,
+        "rank_score": 23.166666666666668,
+        "recall": "",
+        "runtime": 74.47663811718424,
+        "spearman_r": 0.18024819916171086,
+        "z_score": 0.6070784911927637
+      },
+      "statistics": {
+        "FLOPs": {
+          "mean": 13955859141120.0,
+          "n_seeds": 3,
+          "sd": 2840287124588.5376,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "accuracy": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auprc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "auroc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "f1": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "loss": {
+          "mean": 0.512247088617053,
+          "n_seeds": 3,
+          "sd": 0.0221157124759582,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "mcc": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "mse": {
+          "mean": 0.5122472620816022,
+          "n_seeds": 3,
+          "sd": 0.022115674640279956,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "pearson_r": {
+          "mean": 0.16909788136292866,
+          "n_seeds": 3,
+          "sd": 0.00792860202331535,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "precision": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "r2": {
+          "mean": -0.07450987767692253,
+          "n_seeds": 3,
+          "sd": 0.04639070349717984,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "rank_score": {
+          "mean": 23.166666666666668,
+          "n_seeds": 3,
+          "sd": 4.932882862316247,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "recall": {
+          "mean": null,
+          "n_seeds": 0,
+          "sd": null,
+          "valid_seeds": []
+        },
+        "runtime": {
+          "mean": 74.47663811718424,
+          "n_seeds": 3,
+          "sd": 14.876105966228982,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "spearman_r": {
+          "mean": 0.18024819916171086,
+          "n_seeds": 3,
+          "sd": 0.00895647494091284,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        },
+        "z_score": {
+          "mean": 0.6070784911927637,
+          "n_seeds": 3,
+          "sd": 0.31195351482736083,
+          "valid_seeds": [
+            42,
+            43,
+            44
+          ]
+        }
+      },
+      "test_count_match": "different count",
+      "valid_seeds": [
+        42,
+        43,
+        44
+      ]
+    }
+  }
+}

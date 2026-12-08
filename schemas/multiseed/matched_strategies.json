@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "shared_tasks": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "strategies": {
+        "type": "object",
+        "properties": {
+          "full": {
+            "type": "object",
+            "properties": {
+              "per_seed": {
+                "type": "object",
+                "propertyNames": {
+                  "enum": [
+                    "42",
+                    "43",
+                    "44"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "n_seeds": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "valid_seeds": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    42,
+                    43,
+                    44
+                  ]
+                },
+                "uniqueItems": true,
+                "maxItems": 3
+              },
+              "sd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "mean": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "per_seed",
+              "n_seeds",
+              "valid_seeds",
+              "sd",
+              "mean"
+            ],
+            "additionalProperties": false
+          },
+          "lora": {
+            "type": "object",
+            "properties": {
+              "per_seed": {
+                "type": "object",
+                "propertyNames": {
+                  "enum": [
+                    "42",
+                    "43",
+                    "44"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "n_seeds": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "valid_seeds": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    42,
+                    43,
+                    44
+                  ]
+                },
+                "uniqueItems": true,
+                "maxItems": 3
+              },
+              "sd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "mean": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "per_seed",
+              "n_seeds",
+              "valid_seeds",
+              "sd",
+              "mean"
+            ],
+            "additionalProperties": false
+          },
+          "probe": {
+            "type": "object",
+            "properties": {
+              "per_seed": {
+                "type": "object",
+                "propertyNames": {
+                  "enum": [
+                    "42",
+                    "43",
+                    "44"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "n_seeds": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "valid_seeds": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    42,
+                    43,
+                    44
+                  ]
+                },
+                "uniqueItems": true,
+                "maxItems": 3
+              },
+              "sd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "mean": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "per_seed",
+              "n_seeds",
+              "valid_seeds",
+              "sd",
+              "mean"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "full",
+          "lora",
+          "probe"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "name",
+      "shared_tasks",
+      "strategies"
+    ],
+    "additionalProperties": false
+  }
+}

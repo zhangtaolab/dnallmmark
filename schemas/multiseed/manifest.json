@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "data_version": {
+      "const": "2.0.0"
+    },
+    "date": {
+      "type": "string"
+    },
+    "generated_from": {
+      "type": "string"
+    },
+    "strategies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "seeds": {
+      "type": "array",
+      "items": {
+        "enum": [
+          42,
+          43,
+          44
+        ]
+      },
+      "uniqueItems": true,
+      "maxItems": 3
+    },
+    "tasks": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "models": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "input_sha256": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "data_version",
+    "date",
+    "generated_from",
+    "strategies",
+    "seeds",
+    "tasks",
+    "models",
+    "input_sha256"
+  ],
+  "additionalProperties": false
+}
