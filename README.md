@@ -71,8 +71,8 @@ launch them from anywhere.
 **One GPU, everything sequential** (the common case):
 
 ```bash
-bash pipeline/run_benchmark.sh DNABERT-2-117M
-bash pipeline/run_benchmark.sh DNABERT-2-117M Plants   # optional: plants first
+bash pipeline/run_benchmark.sh PlantHelixSeek
+bash pipeline/run_benchmark.sh PlantHelixSeek Plants   # optional: plants first
 ```
 
 **Two or more GPUs** spread the cells round-robin over the listed GPUs and run
@@ -80,14 +80,14 @@ the lanes in parallel (without this, training runs single-process on GPU0 and
 the other cards sit idle):
 
 ```bash
-bash pipeline/run_benchmark.sh DNABERT-2-117M --gpus 0,1
+bash pipeline/run_benchmark.sh PlantHelixSeek --gpus 0,1
 ```
 
 **A single cell**, for debugging:
 
 ```bash
 cd pipeline
-python run_finetune.py --seed 42 --target_model PlantCAD2-Medium-l48-d1024 \
+python run_finetune.py --seed 42 --target_model PlantHelixSeek \
   --target_dataset GUE__emp_H3 --batch_size 16 --auto_batch_size \
   --effective_batch_size 16 --output_dir ./tmp_bench
 ```
@@ -105,22 +105,11 @@ variants, `run_sweep.py`, and troubleshooting.
 
 ---
 
-## Documentation
-
-- [docs/BENCHMARK.md](docs/BENCHMARK.md): the full GPU pipeline and its reference material.
-- [docs/LEADERBOARD.md](docs/LEADERBOARD.md): the web UI views, where the data comes from, ranking and FLOPs.
-- [docs/ONBOARDING.md](docs/ONBOARDING.md): adding a new model or dataset.
-- [docs/METHODOLOGY.md](docs/METHODOLOGY.md): how the leaderboard numbers are computed.
-- [DATA.md](DATA.md): dataset census and generated provenance appendix.
-
----
-
 ## License
 
 - **Code** in this repository is licensed under the [MIT License](LICENSE).
 - **Derived leaderboard aggregates** produced by this repository
-  (`dnallm-mark/data/model_performance/`, `dnallm-mark/data/task_performance/`,
-  `models_comparison*.json`, and `tasks.json`) are offered under the
+  (`dnallm-mark/data/multiseed/`) are offered under the
   [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 - **Upstream datasets are not redistributed by this repository.** They are
   downloaded from the Zenodo record linked above and remain under their original
