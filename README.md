@@ -17,23 +17,15 @@ repository has two halves: a GPU pipeline that produces the benchmark numbers
 
 ## The website
 
-`dnallm-mark/` is a single static page: `index.html` plus an ES module and
-styles, with Chart.js vendored locally. There is no build step and no npm, and
-it works offline. Because it is a page of ES modules it needs an HTTP origin
-(`file://` will not work), and every fetch is relative to the page, so serve it
-from **inside** `dnallm-mark/`:
+`dnallm-mark/` is a single static page — `index.html` plus one ES module, with
+Chart.js vendored locally. No build step, no npm, works offline. It needs an
+HTTP origin, so open it through a server rather than `file://`:
 
 ```bash
-cd dnallm-mark
-python3 -m http.server 8099          # then open http://localhost:8099
+bash start-server.sh          # then open http://localhost:8080
 ```
 
-> **Use port 8099, not the script's 8080.** `start-server.sh` hardcodes `:8080`,
-> but on the reference machine 8080 is already held by code-server (it answers
-> 302/401) and the page never loads. The command above is the one that works;
-> the script is fine only where 8080 is free.
-
-The one page has four views, selected by the URL hash:
+The page has four views, selected by the URL hash:
 
 | Hash | View | Table columns |
 |---|---|---|
@@ -42,11 +34,8 @@ The one page has four views, selected by the URL hash:
 | `#model` | Fine-tuning Results | Task / Mean ± SD / Valid seeds / Mean PFLOP / task |
 | `#paired` | Matched strategies | Model / Mean ± SD / Valid seeds / Tasks |
 
-The cost column always shows `avg_PFLOPs` (mean training cost per task, in
-PFLOP). The Leaderboards view carries the efficiency scatter; the other three
-render horizontal bars, and the supervised baseline is a separate reference
-marker, not a ranked backbone. See [docs/LEADERBOARD.md](docs/LEADERBOARD.md)
-for where the data comes from, the ranking method and the FLOPs recomputation.
+See [docs/LEADERBOARD.md](docs/LEADERBOARD.md) for where the data comes from,
+the ranking method and the FLOPs recomputation.
 
 ---
 
@@ -112,10 +101,21 @@ variants, `run_sweep.py`, and troubleshooting.
   (`dnallm-mark/data/multiseed/`) are offered under the
   [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 - **Upstream datasets are not redistributed by this repository.** They are
-  downloaded from the Zenodo record linked above and remain under their original
-  terms; the CC BY 4.0 statement covers only the repository-produced aggregates.
+  downloaded from the Zenodo record (see
+  [Preparing datasets and models](docs/BENCHMARK.md#preparing-datasets-and-models))
+  and remain under their original terms; the CC BY 4.0 statement covers only the
+  repository-produced aggregates.
 
 ## Citation
+
+If you use DNALLM-Mark in your research, please cite:
+
+> **DNALLM-Suite: A Unified Toolkit for DNA Language Model Training, Inference,
+> Interpretation, and Benchmarking**
+>
+> Guanqing Liu, Long Chen, Yuechao Wu, Dian Zhang, Yong Zhang, Tao Zhang
+
+The software:
 
 ```bibtex
 @misc{dnallmmark_2026,
