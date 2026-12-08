@@ -115,17 +115,6 @@ If you use DNALLM-Mark in your research, please cite:
 >
 > Guanqing Liu, Long Chen, Yuechao Wu, Dian Zhang, Yong Zhang, Tao Zhang
 
-The software:
-
-```bibtex
-@misc{dnallmmark_2026,
-  title={DNALLM-Mark: A Comprehensive Benchmark Platform for DNA Large Language Models},
-  author={Zhang Tao Lab},
-  year={2026},
-  howpublished={\url{https://github.com/zhangtaolab/dnallmmark}}
-}
-```
-
 ## Contact
 
 - **Issues**: [GitHub Issues](https://github.com/zhangtaolab/dnallmmark/issues)
