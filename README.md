@@ -20,14 +20,15 @@ The repository has two halves:
 | [`pipeline/`](#benchmark-pipeline-gpu) | The fine-tuning pipeline that produces the benchmark numbers | Yes |
 | [`dnallm-mark/`](#the-leaderboard-web-ui) | The static web leaderboard that displays them | No |
 
-and a CPU-only **data toolchain** (`script/`, `schemas/`, `Makefile`) that
-turns finished runs into the leaderboard's JSON and regenerates the committed
-data byte-for-byte.
+and a CPU-only **data toolchain** (`script/`, `schemas/`, `Makefile`) around
+the benchmark JSON. The old `make data` chain that regenerated the committed
+data byte-for-byte no longer runs against the current tree — see
+[Where the leaderboard data comes from](#where-the-leaderboard-data-comes-from).
 
 > **Reading this page:** everything up to
-> [Reproducing the leaderboard](#reproducing-the-leaderboard-cpu-only) works on
-> a laptop with no GPU. Producing *new* benchmark numbers needs a GPU, the
-> datasets, the model weights, **and an external install of DNALLM** — see
+> [Running the leaderboard locally](#running-the-leaderboard-locally-cpu-only)
+> works on a laptop with no GPU. Producing *new* benchmark numbers needs a GPU,
+> the datasets, the model weights, **and an external install of DNALLM** — see
 > [GPU environment setup](#gpu-environment-setup).
 
 ---
@@ -36,7 +37,7 @@ data byte-for-byte.
 
 - [Quick start](#quick-start)
 - [Repository layout](#repository-layout)
-- [Reproducing the leaderboard (CPU only)](#reproducing-the-leaderboard-cpu-only)
+- [Running the leaderboard locally (CPU only)](#running-the-leaderboard-locally-cpu-only)
 - [Benchmark pipeline (GPU)](#benchmark-pipeline-gpu)
   - [The protocol](#the-protocol)
   - [GPU environment setup](#gpu-environment-setup)
@@ -54,6 +55,10 @@ data byte-for-byte.
   - [Verified models, timings and disk](#verified-models-timings-and-disk)
   - [Troubleshooting](#troubleshooting)
 - [The leaderboard web UI](#the-leaderboard-web-ui)
+- [Where the leaderboard data comes from](#where-the-leaderboard-data-comes-from)
+  - [Data files the page reads](#data-files-the-page-reads)
+  - [Ranking method](#ranking-method)
+  - [FLOPs recomputation](#flops-recomputation)
 - [Derived data: what is generated, what is static](#derived-data-what-is-generated-what-is-static)
 - [Extending the benchmark](#extending-the-benchmark)
 - [License](#license)
@@ -64,21 +69,20 @@ data byte-for-byte.
 
 ## Quick start
 
-Just look at the leaderboard — no install, no GPU:
+Just look at the leaderboard — no install, no GPU. The site is a single page
+of ES modules, so it needs an HTTP origin (`file://` will not work) and every
+fetch is relative to the page, so serve it from **inside** `dnallm-mark/`:
 
 ```bash
-bash start-server.sh          # then open http://localhost:8080
+cd dnallm-mark
+python3 -m http.server 8099          # then open http://localhost:8099
 ```
 
-The UI is plain ES modules, so it needs an HTTP origin; `file://` will not work.
-
-To regenerate and verify the committed leaderboard data (CPU only, ~1 minute
-after the first dependency sync):
-
-```bash
-uv sync
-make data                     # must be a byte-identical no-op on a clean clone
-```
+> **Use port 8099, not the script's 8080.** `start-server.sh` hardcodes `:8080`,
+> but on the reference machine 8080 is already held by code-server (it answers
+> 302/401), so the launcher's page never loads. `python3 -m http.server 8099`
+> from inside `dnallm-mark/` is the command that works; the script is fine only
+> where 8080 is free.
 
 To produce new benchmark numbers you need a GPU — see
 [Benchmark pipeline (GPU)](#benchmark-pipeline-gpu).
@@ -98,45 +102,65 @@ dnallmmark/
 │   ├── finetune_config_with_head.yaml  # --config-variant head
 │   ├── finetune_config_probe.yaml      # --config-variant probe (frozen backbone)
 │   ├── finetune_config_curve.yaml      # --config-variant curve (dense checkpoints)
-│   ├── datasets_info.json        # dataset registry (50 datasets, authoritative)
-│   ├── models_info.json          # model registry (62 models, authoritative)
+│   ├── datasets_info.json        # dataset registry (authoritative)
+│   ├── models_info.json          # model registry (63 models, authoritative)
 │   ├── eval_subsets.json         # test-row IDs every model must evaluate on
 │   ├── sweep_priorities.json     # optional run_sweep tier ordering
 │   ├── datasets/  models/  finetuned/  logs/    # gitignored working dirs
-├── dnallm-mark/                  # Web leaderboard (static, no build step)
-│   ├── index.html                # leaderboard + efficiency scatter plot
-│   ├── task.html  finetuning.html  models.html  datasets.html  submit.html
-│   ├── js/  css/                 # ES modules + stylesheets
-│   └── data/                     # the JSON the UI reads (see "Derived data")
+├── dnallm-mark/                  # Web leaderboard (static, one page, no build step)
+│   ├── index.html                # the single page: four URL-hash views
+│   ├── multiseed.js              # ES module that renders every view
+│   ├── js/data.js                # shared model-colour helper
+│   ├── multiseed.css  css/styles.css   # styles.css @imports the css/ modules
+│   ├── vendor/chart.umd.js       # vendored Chart.js 4.4 (works offline)
+│   └── data/multiseed/           # the JSON the page reads (see "Where the leaderboard data comes from")
 ├── script/                       # CPU data toolchain
-│   ├── summarize_comparison.py   # model_performance/ -> models_comparison*.json
-│   ├── permutation_tests.py      # pairwise significance tests (BH-corrected)
-│   ├── build_provenance.py       # registry provenance -> provenance.{json,csv} + DATA.md
-│   ├── export_runs.py            # finished run records -> task_performance/
+│   ├── patch_recomputed_flops.py # rewrite MoE FLOPs in data/multiseed (--target)
+│   ├── export_runs.py            # run records -> task_performance/seed_stats/model_performance JSON (old flat layout)
+│   ├── summarize_comparison.py   # LEGACY: old model_performance/ -> models_comparison*.json (inputs removed)
+│   ├── permutation_tests.py      # LEGACY: pairwise significance tests (BH-corrected)
+│   ├── build_provenance.py       # registry provenance -> DATA.md appendix (+ legacy provenance.{json,csv})
 │   ├── convert_registry.py       # registry JSON <-> CSV
 │   ├── audit_n_frequencies.py    # N-frequency / non-ACGT census + eval subsets
 │   ├── make_dev_splits.py        # stratified dev-split carving / verification
-│   └── generate-tasks-index.js   # task_performance/ -> tasks.json (Node)
+│   └── generate-tasks-index.js   # LEGACY: old task_performance/ -> tasks.json (Node)
 ├── schemas/                      # JSON Schemas for every committed artifact
 ├── docs/
 │   ├── METHODOLOGY.md            # how the leaderboard numbers are computed
 │   └── ONBOARDING.md             # adding a new model or dataset
-├── Makefile                      # `make data` — regenerate the derived data
+├── Makefile                      # `make data` — legacy regeneration chain (broken; see below)
 ├── pyproject.toml  uv.lock  .python-version   # CPU toolchain (uv, Python 3.13)
 ├── DATA.md                       # dataset census + generated provenance appendix
-├── start-server.sh               # serve the leaderboard on :8080
+├── start-server.sh               # serve the leaderboard on :8080 (port may be taken — see Quick start)
 └── LICENSE
 ```
 
 ---
 
-## Reproducing the leaderboard (CPU only)
+## Running the leaderboard locally (CPU only)
 
-Every command below is literal copy-paste from the repository root of a fresh
-clone, and each step shows its expected output so a failure is visible
-immediately. No GPU is needed for anything in this section.
+The leaderboard is static files: viewing it needs no GPU, no `uv`, and no
+build step. The rest of this section is about the data toolchain, most of
+which no longer matches the committed data.
 
-### 1. Install the data toolchain
+### 1. Serve the page
+
+```bash
+cd dnallm-mark
+python3 -m http.server 8099          # then open http://localhost:8099
+```
+
+Serve from inside `dnallm-mark/` — every fetch is `./data/...` relative to the
+page, and ES modules need a real origin, so opening `index.html` over `file://`
+fails.
+
+> **Port 8099, not 8080.** `start-server.sh` hardcodes `:8080` and `cd`s into
+> `dnallm-mark/` correctly, but on the reference machine 8080 is held by
+> code-server (it answers 302/401) and the page never loads. The command above
+> on 8099 is the one that works. Do not patch the script; the README is the
+> only thing that needs the note.
+
+### 2. (Optional) install the CPU toolchain
 
 ```bash
 uv sync
@@ -144,54 +168,33 @@ uv sync
 
 `uv sync` installs only the `data` dependency group — `default-groups =
 ["data"]` in `pyproject.toml` deliberately replaces uv's `["dev"]` default, so
-nothing GPU-side is pulled in. Expected output ends with:
+nothing GPU-side is pulled in. Prerequisites: Python 3.13+ (see
+`.python-version`), Node.js 18+, and [uv](https://docs.astral.sh/uv/).
+
+### 3. `make data` no longer regenerates the committed data
+
+Earlier revisions advertised `make data && git status --porcelain
+dnallm-mark/data/` as a byte-stability guarantee. **That is no longer true.**
+The `data` target still runs the old chain —
 
 ```
-Resolved N packages, installed M packages in S
+summarize_comparison.py → permutation_tests.py → build_provenance.py
+→ node script/generate-tasks-index.js
 ```
 
-Prerequisites: Python 3.13+ (see `.python-version`), Node.js 18+, and
-[uv](https://docs.astral.sh/uv/).
+— but every path that chain reads or writes was removed in the restructure.
+`dnallm-mark/data/` now contains only `multiseed/`, and the chain's inputs and
+outputs (`data/model_performance/`, `data/task_performance/`, `data/tasks.json`,
+`data/manifest.json`, `data/models_comparison*.json`) are all gone.
+`summarize_comparison.py` also does not understand the `multiseed/` layout. So
+`make data` does not reproduce the committed data, and cannot: there is no
+working in-repo command that rebuilds the leaderboard JSON byte-for-byte.
 
-### 2. Verify the derived data is byte-stable (the drift invariant)
-
-```bash
-make data
-git status --porcelain dnallm-mark/data/ DATA.md
-```
-
-`make data` regenerates the whole derived-data chain from the committed inputs
-(aggregation → permutation family → provenance → task index). On an untouched
-clone it is a **byte-identical no-op** — the `git status` line must print
-nothing. Expected output:
-
-```
-✅ Global comparison results saved to: models_comparison.json
-✅ Species [Microbe] comparison saved to: models_comparison_microbe.json (contains 13 dataset(s))
-✅ Species [Animals] comparison saved to: models_comparison_animal.json (contains 22 dataset(s))
-✅ Species [Plants] comparison saved to: models_comparison_plant.json (contains 12 dataset(s))
-✅ Data manifest saved to: manifest.json (data_version 1.1.0)
-🎉 All statistical comparisons generated successfully!
-✅ Permutation tests: 861 pair(s) (0 excluded) saved to: .../dnallm-mark/data/permutation_tests.json (657 significant at BH FDR 0.05)
-✅ Provenance artifacts (50 datasets):
-Found 47 task files
-✓ Generated tasks.json with 47 tasks
-```
-
-This is the repository's core reproducibility guarantee for the data chain: a
-single byte of drift shows up in the `git status` line above.
-
-### 3. Serve the leaderboard
-
-```bash
-bash start-server.sh
-```
-
-```
-Starting DNALLM Mark server...
-Server URL: http://localhost:8080
-Press Ctrl+C to stop the server
-```
+The one script that does operate on the current data is
+`script/patch_recomputed_flops.py`, which rewrites FLOPs in `multiseed/` (see
+[FLOPs recomputation](#flops-recomputation)). Where the committed data itself
+comes from is covered in
+[Where the leaderboard data comes from](#where-the-leaderboard-data-comes-from).
 
 ---
 
@@ -636,8 +639,8 @@ tensorboard --logdir=finetuned/
 
 ### Exporting runs to the leaderboard
 
-`script/export_runs.py` turns finished runs into the leaderboard's data. It
-reads the per-cell `run_record.json` files (F2 layout,
+`script/export_runs.py` turns finished runs into per-task, per-seed and
+per-model JSON. It reads the per-cell `run_record.json` files (F2 layout,
 `finetuned/{model}/{task}/seed_{seed}/`), applies the exporter-owned metric-key
 mapping, joins `models_info.json` / `datasets_info.json` and
 `finetune_config.yaml`, and aggregates over seeds. One pass emits both views:
@@ -655,28 +658,25 @@ uv run --group data python script/export_runs.py --input-root pipeline/finetuned
 > [`run_sweep.py` — what it is and is not](#run_sweeppy--what-it-is-and-is-not)
 > for the other half of this gap.
 
-| Output | Destination | Note |
+The exporter writes the older **flat** layout, and its default output
+directories no longer exist in the repo:
+
+| Output | Script default destination | Note |
 |---|---|---|
-| `{dataset}_task_performance.json` | `dnallm-mark/data/task_performance/` | written there by default |
-| `{dataset}_seed_stats.json` | `dnallm-mark/data/seed_stats/` | per-seed detail + confidence intervals |
-| `{model}_performance.json` | `pipeline/finetuned/model_performance/` | **not** the leaderboard's input dir — see below |
+| `{dataset}_task_performance.json` | `dnallm-mark/data/task_performance/` | directory removed in the restructure |
+| `{dataset}_seed_stats.json` | `dnallm-mark/data/seed_stats/` | per-seed detail + confidence intervals; directory removed |
+| `{model}_performance.json` | `pipeline/finetuned/model_performance/` | next to the runs, never a committed dir |
 
-**Publishing a new model onto the leaderboard takes one deliberate extra step.**
-The per-model view is written next to the runs, never straight into
-`dnallm-mark/data/model_performance/` — that directory is the leaderboard's
-input and only moves through reviewed commits. Copy your model's file in
-explicitly, then regenerate:
-
-```bash
-cp pipeline/finetuned/model_performance/<your-model>_performance.json \
-   dnallm-mark/data/model_performance/
-make data
-git status --porcelain dnallm-mark/data/ DATA.md   # review: only your model should appear
-```
-
-`make data` rebuilds `models_comparison*.json`, `tasks.json`,
-`permutation_tests.json`, `provenance.*` and the `DATA.md` appendix from the
-updated input set; its last step rebuilds the task index.
+The live leaderboard does **not** read those flat directories. It reads
+`dnallm-mark/data/multiseed/{mode}/...` — see
+[Data files the page reads](#data-files-the-page-reads). Nothing in the repo
+currently copies an exporter run into that tree: the committed `multiseed/`
+data is a snapshot packaged from the paper run CSVs (its `manifest.json`
+records the four input CSV hashes and the source commit), and the old
+`make data` step that fanned the flat files into the leaderboard is broken
+([above](#3-make-data-no-longer-regenerates-the-committed-data)). A fresh
+export therefore does not land on the leaderboard by itself, and the earlier
+"copy the file in, then `make data`" recipe no longer works.
 
 ### `run_finetune.py` argument reference
 
@@ -768,7 +768,7 @@ Rough wall-clock for a full 450-cell matrix on one RTX 5090 32 GB:
 `DNABERT-2-117M` ≈ 3-5 days; `PlantHelixSeek` ≈ 30-40 days (~10x slower —
 schedule with care).
 
-The registry lists 62 models; 42 of them currently have leaderboard data.
+The registry lists 63 models; 37 of them currently have leaderboard data.
 
 ### Troubleshooting
 
@@ -791,64 +791,139 @@ The registry lists 62 models; 42 of them currently have leaderboard data.
 
 ## The leaderboard web UI
 
-`dnallm-mark/` is a static site: HTML + ES modules + CSS, no build step and no
-npm dependencies. Serve it over HTTP (ES modules need an origin):
+`dnallm-mark/` is a single static page: `index.html` plus `multiseed.js` (an ES
+module) and `multiseed.css` / `css/styles.css`, with Chart.js 4.4 vendored at
+`vendor/chart.umd.js`. No build step, no npm, works offline. Serve it from
+inside `dnallm-mark/` over HTTP (ES modules need an origin):
 
 ```bash
-bash start-server.sh                 # http://localhost:8080
-# or, from inside dnallm-mark/:
-python3 -m http.server 8080
+cd dnallm-mark
+python3 -m http.server 8099          # then open http://localhost:8099
 ```
 
-Pages: `index.html` (leaderboard + efficiency scatter), `task.html` (per-task
-benchmark), `finetuning.html`, `models.html`, `datasets.html`, `submit.html`.
+> Port 8080 is held by code-server on the reference machine; see
+> [Quick start](#quick-start) for why 8099 is the working port.
 
-The UI reads exactly five things from `dnallm-mark/data/`:
-`manifest.json`, `model_performance/`, `models_comparison.json`,
-`task_performance/`, and `tasks.json`.
+The one page has four views, selected by the URL hash:
+
+| Hash | View | Table columns |
+|---|---|---|
+| `#leaderboard` (also the default with no hash) | Leaderboards | Rank / Model / Size (M) / Mean ± SD / Valid seeds / Mean PFLOP / task |
+| `#task` | Task Benchmark | Model / Size (M) / Mean ± SD / Valid seeds / Mean PFLOP / task |
+| `#model` | Fine-tuning Results | Task / Mean ± SD / Valid seeds / Mean PFLOP / task |
+| `#paired` | Matched strategies | Model / Mean ± SD / Valid seeds / Tasks |
+
+There is no cost-source selector any more: the cost column always shows
+`avg_PFLOPs` (mean training cost per task, in PFLOP). The Leaderboards view is
+the one with the efficiency scatter; the other three render horizontal bars.
+The supervised baseline is drawn as a separate reference marker, not a ranked
+backbone.
+
+---
+
+## Where the leaderboard data comes from
+
+The committed leaderboard is a fixed snapshot, not something the CPU toolchain
+regenerates. Everything the page shows lives under
+`dnallm-mark/data/multiseed/`, one directory per fine-tuning `mode`
+(`full`, `lora`, `probe`). `data/multiseed/manifest.json` pins the snapshot:
+data version 2.0.0, the source commit, the SHA-256 of its four input CSVs
+(`baseline_runs.csv`, `model_registry.csv`, `runs.csv`, `task_registry.csv`),
+37 models, seeds `[42, 43, 44]`, the three strategies, and 47 tasks.
+
+The entry count differs per mode because each mode covers a different roster:
+
+| Mode | Leaderboard entries |
+|---|---|
+| `full` | 38 — 37 pretrained models + 1 task-specific supervised baseline |
+| `lora` | 36 |
+| `probe` | 30 |
+
+There are 47 tasks in total, and the matched-strategies view covers 30 models.
+
+### Data files the page reads
+
+`{mode}` is one of `full`, `lora`, `probe`.
+
+| File (under `dnallm-mark/data/multiseed/`) | Feeds |
+|---|---|
+| `{mode}/models_comparison.json` | Leaderboards, Overall scope |
+| `{mode}/models_comparison_{animal,microbe,plant,multiple}.json` | Leaderboards, the four task-origin scopes |
+| `{mode}/tasks.json` | Task Benchmark: the task index and each task's primary metric |
+| `{mode}/task_performance/{fileName}` | Task Benchmark: one task's per-model rows |
+| `{mode}/model_performance/{id}_performance.json` | Fine-tuning Results: one model's per-task rows |
+| `matched_strategies.json` | Matched strategies: the paired view across all strategies |
+
+Each `{mode}/seed_stats/{task}_seed_stats.json` holds per-seed detail, and the
+top level carries `manifest.json`, `flops_audit.json` and
+`flops_patch_audit.json`; the current page does not fetch any of these — they
+are kept for provenance and audit.
+
+### Ranking method
+
+This is the paper's method, and it is what the committed aggregates encode.
+
+- **Primary metric per task type:** binary and multiclass → MCC, multilabel →
+  AUPRC, regression → R².
+- **Eligibility:** only cells where all three seeds are valid can be ranked.
+- **Per-group rank:** within each `(mode × task × seed)`, the eligible models
+  are ranked on the raw primary metric, descending; ties take the average rank.
+- **Rank Score:** `Rank Score = N − rank`, where `N` is the number of eligible
+  models in that group.
+- **Z-score:** `(value − group mean) / group SD`, using the **population** SD
+  (`ddof = 0`); a group SD of 0 yields `z = 0`.
+- **Per model:** for each seed, average the model's per-task Rank Scores; then
+  average those three seed means to get the reported mean. `seed_sd` is the
+  **sample** SD (`ddof = 1`) across the three seed means — the error bars on
+  the table and the chart.
+- **Supervised baseline:** an external reference inserted at a half-rank. It is
+  never ranked as a backbone.
+- **Seeds:** `42`, `43`, `44`.
+
+### FLOPs recomputation
+
+`total_flos` / `PFLOP_per_task` for **PlantHelixSeek**, **PlantBiMoE** and
+**Jamba-DNA-v1-114M-hg38** were recomputed in this repository and replace the
+paper archive's values (299 cells). `data/multiseed/flops_patch_audit.json`
+records every old/new pair, and `script/patch_recomputed_flops.py` performs the
+swap (it takes `--target <dir>` and defaults to the multiseed tree).
+
+FungiHelixSeek is not part of the paper roster and is absent from the data.
+
+The archive's own values for those three models were inflated for
+Mixture-of-Experts models, because HuggingFace `Trainer.floating_point_ops`
+charges every parameter on every token. `script/export_runs.py` now carries an
+`_active_params_scale()` correction for that.
 
 ---
 
 ## Derived data: what is generated, what is static
 
-`dnallm-mark/data/` mixes inputs, generated aggregates and static data. This
-matters for reproduction:
+`dnallm-mark/data/` is now a single committed tree, `multiseed/`, with no
+generation step behind it:
 
-| Path | Kind | Regenerated by |
+| Path (under `dnallm-mark/data/multiseed/`) | Kind | Notes |
 |---|---|---|
-| `model_performance/{model}_performance.json` | **input** — per-model results | the GPU pipeline (+ exporter) |
-| `task_performance/{dataset}_task_performance.json` | **static, committed** | only `script/export_runs.py` from real run records |
-| `models_comparison.json`, `models_comparison_{animal,plant,microbe}.json` | generated | `make data` |
-| `tasks.json` | generated | `make data` (Node index generator) |
-| `permutation_tests.json` | generated | `make data` |
-| `provenance.json`, `provenance.csv`, the `DATA.md` appendix | generated | `make data` |
-| `n_audit.json`, `n_audit.csv` | generated | `script/audit_n_frequencies.py` |
-| `manifest.json` | generated | `make data` |
+| `{mode}/models_comparison*.json`, `{mode}/tasks.json` | committed aggregates | five comparison files + the task index, per mode; what the page reads |
+| `{mode}/task_performance/`, `{mode}/model_performance/`, `{mode}/seed_stats/` | committed per-entity views | packaged snapshot; `manifest.json` records its provenance |
+| `matched_strategies.json` | committed | the paired strategy view |
+| `manifest.json`, `flops_audit.json`, `flops_patch_audit.json` | committed metadata / audits | not fetched by the page |
 
-Three consequences worth being explicit about:
+What this means for reproduction:
 
-- **`make data` does not refresh `task_performance/`.** Its chain is
-  aggregation + permutation + provenance + task index. The committed
-  `task_performance/` files are static until real run records exist to feed
-  `script/export_runs.py`.
-- **The leaderboard's core numbers cannot be regenerated without GPU runs.**
-  `make data` reproduces the *aggregates* byte-for-byte from the committed
-  inputs; it does not re-derive the per-model results.
-- **The committed results predate the current pipeline.** `model_performance/`
-  and `task_performance/` were last committed on 2026-10-10/11; the pipeline
-  has since received eleven behaviour-changing fixes (2026-10-18 → 2026-10-27),
-  including the `--gpu_memory` default, `--seed` actually reaching
-  `TrainingArguments`, per-dataset auto-batch re-estimation, the
-  `--effective_batch_size` / length-tier cap, and custom-head `task_type`
-  propagation. **Re-running the pipeline today will not reproduce the
-  published per-model numbers** — it should produce *better* ones, because
-  several of those fixes address bugs that silently degraded or skipped cells.
-  Treat the committed numbers as the published record of an earlier pipeline
-  revision, not as a target the current code reproduces.
-
-`permutation_tests.json`, `n_audit.*` and `provenance.*` are reviewer-facing
-artifacts — the UI does not display them, but they are part of the drift-checked
-chain.
+- **`make data` is broken.** Its chain reads and writes paths that the
+  restructure deleted, and it does not understand the `multiseed/` layout. See
+  [`make data` no longer regenerates the committed data](#3-make-data-no-longer-regenerates-the-committed-data).
+- **There is no in-repo rebuild of the committed JSON.** The multiseed snapshot
+  is packaged from the paper run CSVs recorded in its `manifest.json`; that
+  packaging step is not in this repo.
+- **`script/patch_recomputed_flops.py` is the one working data script.** It
+  rewrites `FLOPs` in the multiseed tree for the three recomputed models and
+  the matching comparison aggregates; it does not regenerate the rest.
+- **The committed numbers are a fixed published snapshot.** They are not a
+  target the current pipeline reproduces — the pipeline has had
+  behaviour-changing fixes since (see the repository history), so a fresh run
+  yields new numbers.
 
 ---
 
