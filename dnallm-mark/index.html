@@ -1,72 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DNALLM Mark - The most authentic leaderboard in world, powered by real users.">
-  <meta name="keywords" content="AI, design, leaderboard, models, ranking, benchmark, DNALLM">
-  <meta name="author" content="DNALLM Mark">
-  <title>DNALLM Mark | Leaderboards</title>
-  
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
-  
-  <!-- Styles -->
-  <link rel="stylesheet" href="./css/styles.css">
-  
-  <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-  
-  <!-- SheetJS for reading Excel files -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-</head>
-<body>
-  <!-- Navbar (rendered by the shared js/navbar.js into this container) -->
-  <div class="navbar-container"></div>
-
-  <!-- Hero container -->
-  <div class="hero-container"></div>
-
-  <!-- Main content area -->
-  <main class="content">
-    <!-- Category nav container -->
-    <div class="category-nav-container"></div>
-
-    <!-- Scatter chart container -->
-    <div class="chart-container">
-      <div class="chart-wrapper">
-        <div class="chart-header">
-          <h3>FLOPs vs Rank Score</h3>
-          <p>Top-right corner shows models with higher rank score and better performance</p>
-        </div>
-        <div class="chart-content-flex">
-          <div class="chart-canvas-wrapper">
-            <canvas id="scatterChart"></canvas>
-            <div class="x-axis-controls">
-              <div class="scale-switch" id="x-scale-toggle" role="group" aria-label="X axis scale">
-                <button type="button" class="tag active" data-scale="linear">Linear</button>
-                <button type="button" class="tag" data-scale="log">log<sub>10</sub></button>
-              </div>
-            </div>
-          </div>
-          <div id="custom-legend" class="chart-legend-custom"></div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Leaderboard container -->
-    <div class="leaderboard-container"></div>
-  </main>
-
-  <!-- Footer -->
-  <footer style="text-align: center; padding: 32px; margin-top: 48px; border-top: 1px solid var(--color-border-light); color: var(--color-text-secondary);">
-    <p>&copy; 2026 DNALLM Mark. All rights reserved.</p>
-    <div style="display: flex; justify-content: center; gap: 16px; margin-top: 16px;">
-      <a href="https://discord.com/invite/Bw9Ajcb3pR" target="_blank" rel="noopener noreferrer" style="color: var(--color-text-secondary); font-size: 14px;">Discord</a>
-    </div>
-  </footer>
-  
-  <!-- JavaScript -->
-  <script type="module" src="./js/main.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-seed benchmark | DNALLM Mark</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+<link rel="stylesheet" href="./css/styles.css"><link rel="stylesheet" href="multiseed.css">
+<script src="vendor/chart.umd.js"></script></head><body>
+<nav class="navbar"><div class="navbar-logo"><a class="logo" href="./index.html">DNALLM Mark</a></div>
+<div class="navbar-nav"><a class="nav-link" href="#leaderboard">Leaderboards</a><a class="nav-link" href="#task">Task Benchmark</a><a class="nav-link" href="#model">Fine-tuning</a><a class="nav-link" href="#paired">Matched strategies</a></div></nav>
+<section class="hero"><h1 id="title">Leaderboards</h1><p class="hero-subtitle">Multi-seed benchmark · 37 pretrained models · 47 tasks</p></section>
+<main class="content">
+<div class="category-nav" id="strategies" aria-label="Adaptation strategy"></div>
+<div class="controls"><label id="scopeBox">Task origin<select id="scope"></select></label>
+<label id="taskBox" hidden>Task<select id="task"></select></label><label id="modelBox" hidden>Model<select id="model"></select></label>
+<label>Score<select id="metric"></select></label><label id="scaleBox">Cost axis<select id="scale"><option value="logarithmic">Log scale</option><option value="linear">Linear</option></select></label>
+</div>
+<div class="chart-wrapper"><div class="chart-header"><h3 id="chartTitle"></h3><p id="note"></p></div>
+<div class="plot-layout"><div id="canvasBox"><canvas id="plot" aria-label="Benchmark chart"></canvas></div><div class="chart-legend-custom" id="legend"></div></div></div>
+<section class="leaderboard"><div class="leaderboard-header"><h3 id="tableTitle">Model Performance</h3><label>Sort by<select id="sort"><option value="desc">Score ↓</option><option value="asc">Score ↑</option><option value="name">Name A–Z</option></select></label></div>
+<div class="table-wrapper"><table class="arena-table"><thead id="columns"></thead><tbody id="rows"></tbody></table></div></section>
+<p id="reason" role="status"></p>
+</main><script type="module" src="multiseed.js"></script></body></html>
